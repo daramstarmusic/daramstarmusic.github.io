@@ -321,7 +321,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 @media(max-width:600px){.steps{grid-template-columns:1fr;gap:0}.steps li{padding:0 0 24px 66px;min-height:72px}.steps::before{display:block;left:23px;right:auto;top:10px;bottom:30px;width:2px;height:auto;background:linear-gradient(180deg,var(--y),var(--g),var(--b),var(--r))}.ptable td{font-size:15px;padding:16px 6px}.ptable td:first-child b{font-size:16px}.trial{grid-template-columns:1fr;padding:24px}}
 </style>
 <section class="sec" id="lesson" aria-labelledby="lesson-h">
-  <div class="sline" style="--c:var(--y)" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head" style="--c:var(--y)">
       <div><p class="no"><i></i>01</p><h2 class="en" id="lesson-h">Lesson</h2></div>
@@ -497,7 +496,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 @media(max-width:600px){.room{grid-template-columns:1fr}.room .img{min-height:0;aspect-ratio:4/3}}
 </style>
 <section class="sec studio" id="studio" aria-labelledby="studio-h">
-  <div class="sline" style="--c:var(--g)" aria-hidden="true"></div>
   <div class="wrap">
     <div class="stop">
       <div class="stxt">
@@ -559,8 +557,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 .mk .dot-list{margin:18px 0 26px;font-weight:600}
 @media(max-width:860px){.duo-sec{grid-template-columns:1fr;gap:80px}}
 </style>
-<section class="sec duo" aria-label="창작과 음반">
-  <div class="sline split" aria-hidden="true"></div>
+<section class="sec" aria-label="창작과 음반">
   <div class="wrap duo-sec">
     <article class="mk" id="creative" style="--c:var(--b)">
       <p class="no"><i></i>03</p><h2 class="en">Creative</h2>
@@ -597,7 +594,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 @media(max-width:700px){.cgrid{grid-template-columns:1fr}.cgrid figure:first-child{aspect-ratio:4/3}.cgrid .cv{width:100%;max-width:340px;justify-self:center}}
 </style>
 <section class="sec concert" id="concert" aria-labelledby="concert-h">
-  <div class="sline" style="--c:var(--k)" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
       <div><p class="no"><i></i>05</p><h2 class="en" id="concert-h">Concert</h2></div>
@@ -798,22 +794,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
  .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.sky svg,.sky svg path,.star,.star .ph{animation:none!important}
  .js .rv,.js .rv h2.en{opacity:1!important;transform:none!important;transition:none!important}
 }
-
-/* staff lines: each chapter opens with one line of a five-line staff */
-#lesson,#studio,.sec.duo,#concert{position:relative}
-#studio,#concert{border-top:0}
-.sline{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);transform-origin:left center;pointer-events:none}
-.sline.split{background:linear-gradient(90deg,var(--b) 50%,var(--r) 50%)}
-.js .sline{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
-.js .sline.in{transform:none}
-@media(max-width:860px){
- .sline.split{background:var(--b)}
- #record{position:relative}
- #record::before{content:"";position:absolute;top:-40px;left:calc(50% - 50vw);width:100vw;height:4px;background:var(--r);transform-origin:left center}
- .js #record:not(.in)::before{transform:scaleX(0)}
- .js #record::before{transition:transform 1.4s .1s cubic-bezier(.65,0,.25,1)}
-}
-@media (prefers-reduced-motion:reduce){.js .sline,.js #record::before{transform:none!important;transition:none!important}}
 </style>
 
 
@@ -866,7 +846,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 </style>
 <script>
 {
-  const sel='.sline,.head,.brand .state,.facts,.aud,.steps,.split,.teach,.feat,.cards,.rv-head,.rooms,.stop,.srev,.monthly,.gal,.mk,.cgrid,.cbar,.contact .head,.faqsec .head,.qa,.cinfo,.ptable';
+  const sel='.head,.brand .state,.facts,.aud,.steps,.split,.teach,.feat,.cards,.rv-head,.rooms,.stop,.srev,.monthly,.gal,.mk,.cgrid,.cbar,.contact .head,.faqsec .head,.qa,.cinfo,.ptable';
   const els=[...document.querySelectorAll(sel)];
   if('IntersectionObserver' in window){
     els.forEach(e=>e.classList.add('rv'));
