@@ -112,12 +112,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 .top .btn{min-height:42px;padding:0 20px;font-size:13px;letter-spacing:.08em;font-weight:800}
 .mnav{display:none}
 @media(max-width:1000px){.nav{display:none}.top .wrap{justify-content:space-between;height:62px}
- .mnav{display:flex;gap:6px;overflow-x:auto;padding:0 max(20px,4vw) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .mnav::-webkit-scrollbar{display:none}
- .mnav a{flex:none;display:flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
- .mnav a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+ .mnav{display:flex;justify-content:space-between;gap:2px;padding:2px 14px 9px;overflow:hidden}
+ .mnav a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 0;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:-.02em;white-space:nowrap}
+ .mnav a:active{background:var(--paper)}
+ .mnav a i{width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
  .mnav a[href="#faq"] i{display:none}
  html{scroll-padding-top:120px}}
+@media (max-width:340px){ .mnav a{font-size:12px;gap:3px} .mnav{padding:2px 8px 9px}}
 </style>
 <div class="stripe" aria-hidden="true"><i style="background:var(--y)"></i><i style="background:var(--g)"></i><i style="background:var(--b)"></i><i style="background:var(--r)"></i><i style="background:var(--k)"></i></div>
 <header class="top">
