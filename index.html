@@ -557,7 +557,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 .mk .dot-list{margin:18px 0 26px;font-weight:600}
 @media(max-width:860px){.duo-sec{grid-template-columns:1fr;gap:80px}}
 </style>
-<section class="sec" aria-label="창작과 음반">
+<section class="sec duo" aria-label="창작과 음반">
   <div class="wrap duo-sec">
     <article class="mk" id="creative" style="--c:var(--b)">
       <p class="no"><i></i>03</p><h2 class="en">Creative</h2>
@@ -790,10 +790,17 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 .js .rv.in{opacity:1;transform:none}
 .js .rv h2.en{transform:translateY(40%);opacity:0;transition:transform 1s .1s cubic-bezier(.2,.7,.2,1),opacity 1s .1s}
 .js .rv.in h2.en{transform:none;opacity:1}
+/* chapter title underline: chapter color, as long as the word */
+#lesson .head h2.en,#studio .stop h2.en,#creative h2.en,#record h2.en,#concert .head h2.en{display:inline-block;padding-bottom:.13em;background:linear-gradient(var(--u),var(--u)) 0 100%/100% 6px no-repeat}
+#lesson h2.en{--u:var(--y)}#studio h2.en{--u:var(--g)}#creative h2.en{--u:var(--b)}#record h2.en{--u:var(--r)}#concert h2.en{--u:var(--k)}
+.js .rv #lesson-h,.js .rv#creative h2.en,.js .rv#record h2.en,.js .rv #studio-h,.js .rv #concert-h{background-size:0% 6px;transition:transform 1s .1s cubic-bezier(.2,.7,.2,1),opacity 1s .1s,background-size .9s .55s cubic-bezier(.65,0,.25,1)}
+.js .rv.in #lesson-h,.js .rv.in#creative h2.en,.js .rv.in#record h2.en,.js .rv.in #studio-h,.js .rv.in #concert-h{background-size:100% 6px}
+@media(max-width:760px){#lesson .head h2.en,#studio .stop h2.en,#creative h2.en,#record h2.en,#concert .head h2.en{background-size:100% 4px}.js .rv.in #lesson-h,.js .rv.in#creative h2.en,.js .rv.in#record h2.en,.js .rv.in #studio-h,.js .rv.in #concert-h{background-size:100% 4px}}
 @media (prefers-reduced-motion:reduce){
  .hero .eyebrow,.hero h1,.hero .lead,.hero .acts,.sky svg,.sky svg path,.star,.star .ph{animation:none!important}
- .js .rv,.js .rv h2.en{opacity:1!important;transform:none!important;transition:none!important}
+ .js .rv,.js .rv h2.en{opacity:1!important;transform:none!important;transition:none!important;background-size:100% 6px!important}
 }
+
 </style>
 
 
