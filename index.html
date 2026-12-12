@@ -281,7 +281,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 .perk{background:var(--ink);color:#fff;border-color:var(--ink)}
 .perk small{color:var(--y)}
 .perk .big{display:block;font-size:24px;font-weight:900;margin-bottom:8px}
-.perk .req{display:inline-block;margin:0 0 12px;padding:5px 11px;border-radius:999px;background:var(--y);color:#161616;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.perk .big:has(+ .req){display:inline-block;vertical-align:middle;margin:0 12px 12px 0}
+.perk .req{display:inline-block;vertical-align:middle;margin:0 0 12px;padding:5px 11px;border-radius:999px;background:var(--y);color:#161616;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
 .perk p{color:#CFCBC2}
 @media(max-width:800px){.info2{grid-template-columns:1fr}}
 .trial{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:32px;padding:30px 32px;border-radius:var(--rad);background:var(--y)}
