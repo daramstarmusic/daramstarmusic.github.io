@@ -44,9 +44,11 @@
     {"@type":"Offer","name":"기타 1:3 그룹레슨 (월 4회)","price":"100000","priceCurrency":"KRW"},
     {"@type":"Offer","name":"기타 1:2 듀엣레슨 (월 4회)","price":"120000","priceCurrency":"KRW"},
     {"@type":"Offer","name":"기타 1:1 개인레슨 (월 4회)","price":"160000","priceCurrency":"KRW"},
-    {"@type":"Offer","name":"성인 피아노 코드 반주법 (월 4회)","price":"180000","priceCurrency":"KRW"},
+    {"@type":"Offer","name":"피아노 코드 반주법 1:1 개인레슨 (월 4회)","price":"180000","priceCurrency":"KRW"},
+    {"@type":"Offer","name":"피아노 코드 반주법 1:2 듀엣레슨 (월 4회)","price":"120000","priceCurrency":"KRW"},
     {"@type":"Offer","name":"보컬룸 피아노 연습실 (1시간)","price":"10000","priceCurrency":"KRW"},
-    {"@type":"Offer","name":"마스터룸 연습실 (1시간)","price":"15000","priceCurrency":"KRW"}
+    {"@type":"Offer","name":"마스터룸 연습실 (1시간)","price":"15000","priceCurrency":"KRW"},
+    {"@type":"Offer","name":"보컬룸 정액제 매일 1시간 (월)","price":"100000","priceCurrency":"KRW"}
   ]
 }
 </script>
@@ -272,6 +274,19 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 .note{color:var(--sub);font-size:15px;margin-top:12px}
 .save{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--r);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:0;vertical-align:middle}
 .ptable s{display:block;font-size:13px;font-weight:500;color:#9a948a;margin-bottom:2px}
+.ptable .new{display:inline-block;vertical-align:2px;margin-left:4px;padding:2px 7px;border-radius:999px;background:var(--r);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.rtable thead th small{display:block;font-size:11px;font-weight:600;color:var(--sub);opacity:.8;margin-top:1px}
+.vplan{margin-top:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px;align-items:center;padding:26px 28px;border:1px solid var(--line);border-radius:var(--rad);background:var(--bg)}
+.vp-head h3{font-family:var(--serif-ko);font-weight:600;letter-spacing:-.02em;margin:0 0 8px;font-size:22px}
+.vp-head p{margin:0;color:var(--sub);font-size:15.5px}
+.vp-head p span{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--g)}
+.vp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vp-list li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.vp-list small{font-size:12px;color:var(--sub);font-weight:600}
+.vp-list b{font-size:20px;font-weight:800;line-height:1.2}
+.vp-list em{font-style:normal;font-size:15px;font-weight:800;color:var(--g)}
+@media(max-width:860px){.vplan{grid-template-columns:1fr;padding:22px 20px}}
+@media(max-width:600px){.vp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .refund{margin-top:14px}
 .refund summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;font-size:14px;font-weight:600;color:var(--sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--sub) 45%,transparent)}
 .refund summary::-webkit-details-marker{display:none}
@@ -378,18 +393,19 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
           <tr><td><b>기타 1:3 그룹</b><small>셋이 함께 배우는 기타</small></td><td>100,000원</td><td><s>300,000원</s>270,000원</td></tr>
           <tr><td><b>기타 1:2 듀엣</b><small>둘이 함께 배우는 기타</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
           <tr><td><b>기타 1:1 개인</b><small>혼자 배우는 기타</small></td><td>160,000원</td><td><s>480,000원</s>450,000원</td></tr>
-          <tr><td><b>성인 피아노 코드 반주법</b><small>성인을 위한 코드 반주</small></td><td>180,000원</td><td><s>540,000원</s>510,000원</td></tr>
+          <tr><td><b>피아노 코드 반주법 1:1 개인</b><small>성인을 위한 코드 반주</small></td><td>180,000원</td><td><s>540,000원</s>510,000원</td></tr>
+          <tr><td><b>피아노 코드 반주법 1:2 듀엣 <span class="new">NEW</span></b><small>둘이 함께 배우는 코드 반주</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">3개월 12회 학기로 등록하면 매월 1만원씩, 모든 과정이 총 3만원 할인됩니다. 가족이 함께 수강하면 2만원을 추가로 할인해 드립니다(학기 내 1회). 듀엣·그룹 수강료는 1인 기준입니다.</p>
+      <p class="note">3개월 12회 학기로 등록하면 매월 1만원씩, 모든 과정이 총 3만원 할인됩니다. 가족이 함께 수강하거나 2강좌를 수강하면 2만원을 추가로 할인해 드립니다(학기 내 1회). 듀엣·그룹 수강료는 1인 기준입니다.</p>
       <details class="refund">
         <summary>중도 해지 · 환불 안내 보기</summary>
         <div class="rf-body">
           <p class="rf-lead">3개월(12회) 등록 후 중도에 그만두면 <b>실제 수강한 횟수만큼의 차감 금액을 뺀 나머지</b>를 환불해 드립니다.</p>
           <p class="rf-formula">환불 금액 = 12회 등록 금액 − 수강 횟수별 차감 금액</p>
           <table class="rtable">
-            <thead><tr><th scope="col">수강 횟수</th><th scope="col">1:3 그룹</th><th scope="col">1:2 듀엣</th><th scope="col">1:1 개인</th><th scope="col">피아노</th></tr></thead>
+            <thead><tr><th scope="col">수강 횟수</th><th scope="col">1:3 그룹</th><th scope="col">1:2 듀엣<small>기타·피아노</small></th><th scope="col">1:1 개인<small>기타</small></th><th scope="col">1:1 개인<small>피아노</small></th></tr></thead>
             <tbody><tr><th scope="row">1회</th><td>25,000</td><td>30,000</td><td>40,000</td><td>45,000</td></tr><tr><th scope="row">2회</th><td>50,000</td><td>60,000</td><td>80,000</td><td>90,000</td></tr><tr><th scope="row">3회</th><td>75,000</td><td>90,000</td><td>120,000</td><td>135,000</td></tr><tr><th scope="row">4회</th><td>100,000</td><td>120,000</td><td>160,000</td><td>180,000</td></tr><tr><th scope="row">5회</th><td>125,000</td><td>150,000</td><td>200,000</td><td>225,000</td></tr><tr class="hl"><th scope="row">6회</th><td>140,000</td><td>170,000</td><td>230,000</td><td>260,000</td></tr><tr class="hl"><th scope="row">7회</th><td>165,000</td><td>200,000</td><td>270,000</td><td>305,000</td></tr><tr class="hl"><th scope="row">8회</th><td>180,000</td><td>220,000</td><td>300,000</td><td>340,000</td></tr><tr><th scope="row">9회</th><td>205,000</td><td>250,000</td><td>340,000</td><td>385,000</td></tr><tr><th scope="row">10회</th><td>230,000</td><td>280,000</td><td>380,000</td><td>430,000</td></tr><tr><th scope="row">11회</th><td>255,000</td><td>310,000</td><td>420,000</td><td>475,000</td></tr><tr><th scope="row">12회</th><td>270,000</td><td>330,000</td><td>450,000</td><td>510,000</td></tr></tbody>
           </table>
           <ul class="rf-notes">
@@ -564,6 +580,15 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
         <figcaption class="legend"><span>도면을 누르면 크게 볼 수 있어요 ↗</span></figcaption>
       </figure>
     </div>
+    <div class="vplan">
+      <div class="vp-head"><h3>보컬룸 정액제</h3><p>매일 정해진 시간에 보컬룸을 쓰는 월 단위 이용권입니다. <span>시간 지정 · 3개월 이상 이용 · VAT 별도</span></p></div>
+      <ul class="vp-list">
+        <li><small>매일</small><b>1시간</b><em>월 10만원</em></li>
+        <li><small>매일</small><b>2시간</b><em>월 15만원</em></li>
+        <li><small>매일</small><b>3시간</b><em>월 20만원</em></li>
+        <li><small>매일</small><b>4시간</b><em>월 25만원</em></li>
+      </ul>
+    </div>
     <div class="gal">
       <figure><img src="img/room-interior.webp" alt="창문이 없는 월 연습실 내부" loading="lazy"><figcaption>ROOM 1·2·3</figcaption></figure>
       <figure><img src="img/room-window.webp" alt="창문이 있는 월 연습실 내부" loading="lazy"><figcaption>ROOM 4·5·6 · 창문</figcaption></figure>
@@ -687,7 +712,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
         <details><summary>악기가 없어도 수업을 받을 수 있나요?</summary><p>레슨실에 기타와 피아노가 갖춰져 있어 악기가 없어도 바로 시작할 수 있습니다. 악기 구입이 필요할 때는 상담 시 함께 안내드립니다.</p></details>
         <details><summary>레슨은 언제 진행되나요?</summary><p>기타 클래스는 월요일·화요일 오후 3시~오후 10시, 토요일 오전 10시~오후 6시에 진행합니다. 피아노 클래스는 1:1 개인레슨으로, 상담 후 시간을 조정합니다.</p></details>
         <details><summary>수강료는 어떻게 운영되나요?</summary><p>월 4회 단위 또는 3개월 12회 학기제로 운영합니다. 듀엣·그룹 수강료는 1인 기준입니다. 과정별 금액은 위 수강료 표를 참고해 주세요.</p></details>
-        <details><summary>수강생 혜택이 있나요?</summary><ul class="qa-list"><li><b>학기제 할인</b> 3개월 12회 학기제로 등록하면 매월 1만원씩, 총 3만원이 할인됩니다.</li><li><b>가족 할인</b> 가족이 함께 수강하면 2만원을 추가로 할인해 드립니다. (학기 내 1회 적용)</li><li><b>연습실 무료 이용</b> 매주 일요일 오후 2시~6시 마스터룸과 보컬룸을 무료로 이용할 수 있습니다. (하루 전 네이버 예약 필수)</li></ul></details>
+        <details><summary>수강생 혜택이 있나요?</summary><ul class="qa-list"><li><b>학기제 할인</b> 3개월 12회 학기제로 등록하면 매월 1만원씩, 총 3만원이 할인됩니다.</li><li><b>가족·2강좌 할인</b> 가족이 함께 수강하거나 2강좌를 수강하면 2만원을 추가로 할인해 드립니다. (학기 내 1회 적용)</li><li><b>연습실 무료 이용</b> 매주 일요일 오후 2시~6시 마스터룸과 보컬룸을 무료로 이용할 수 있습니다. (하루 전 네이버 예약 필수)</li></ul></details>
         <details><summary>연습실은 언제 이용할 수 있나요?</summary><p>음악연습실은 24시간 운영합니다. 시간제 이용은 네이버 예약으로, 월 단위 개인 연습실은 카카오톡 채널로 문의해 주세요.</p></details>
         <details><summary>주차할 수 있나요?</summary><p>바로 앞 수노을공원 공영주차장은 2시간 무료입니다. 더원테라스 건물 주차장은 20분 상시 회차가 무료이며, 주차권을 발행해 드립니다.</p></details>
       </div>
