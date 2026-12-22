@@ -1105,6 +1105,9 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     if(!name){return fail('이름을 적어 주세요.');}
     if(phone.replace(/\D/g,'').length<9){return fail('연락처를 확인해 주세요.');}
     if(!fd.get('agree')){return fail('개인정보 수집·이용에 동의해 주세요.');}
+    phone=(function(v){var n=v.replace(/\D/g,''),m; if(v.charAt(0)==='+') return v.slice(1);
+      m=/^02/.test(n)?n.match(/^(02)(\d{3,4})(\d{4})$/):/^050\d/.test(n)?n.match(/^(050\d)(\d{3,4})(\d{4})$/):n.match(/^(0\d{2})(\d{3,4})(\d{4})$/);
+      return m?m.slice(1).join('-'):v;})(phone);
     var kind=form.querySelector('input[name=kind]:checked').dataset.k;
     var data={kind:fd.get('kind'),name:name,phone:phone,age:fd.get('age')||'',message:(fd.get('message')||'').trim(),page:location.href};
     if(kind==='trial'){data.instrument=fd.get('instrument')||'';data.format=fd.get('format')||'';data.days=fd.getAll('slots').join(', ');data.times=(fd.get('wish')||'').trim();}
