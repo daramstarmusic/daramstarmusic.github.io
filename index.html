@@ -125,6 +125,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 @media (max-width:340px){ .mnav a{font-size:12px;gap:3px} .mnav{padding:2px 8px 9px}}
 </style>
 <div class="stripe" aria-hidden="true"><i style="background:var(--y)"></i><i style="background:var(--g)"></i><i style="background:var(--b)"></i><i style="background:var(--r)"></i><i style="background:var(--k)"></i></div>
+<a class="wband" id="wband" href="/winter/"><span class="wb-t">겨울방학 통기타 특강</span><span class="wb-s">초4~중3 · 7회 · 12/27(일) 마감</span><span class="wb-a" aria-hidden="true">→</span></a>
+<script>if(Date.now()>=Date.parse("2026-12-28T00:00:00+09:00"))document.getElementById("wband").remove()</script>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="다람별뮤직 처음으로"><img class="logo-d" src="img/logo-dots.png" alt="다람별뮤직" width="230" height="70"><img class="logo-m" src="img/logo.png" alt="" width="113" height="34" style="display:none"></a>
@@ -288,6 +290,11 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 @media(max-width:860px){.vplan{grid-template-columns:1fr;padding:22px 20px}}
 @media(max-width:600px){.vp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* winter band (remove after season) */
+.wband{display:flex;justify-content:center;align-items:center;gap:10px;min-height:44px;padding:4px 16px;background:var(--g);color:#fff;text-decoration:none;font-size:14.5px;letter-spacing:-.01em}
+.wb-t{font-weight:800}.wb-s{opacity:.92}.wb-a{font-weight:800}
+.wband:hover .wb-a{transform:translateX(3px)}.wb-a{transition:transform .2s}
+@media(max-width:420px){.wband{font-size:13px;gap:7px;padding:4px 10px}}
 /* apply form */
 .apply{width:min(620px,100% - 24px);height:min(92vh,880px);max-height:none;padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .apply::backdrop{background:rgba(20,20,20,.55)}
