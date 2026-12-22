@@ -354,7 +354,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 @media(max-width:600px){.ap-stripe{border-radius:0}.ap-kind label span{font-size:14px!important;padding:10px 10px!important;min-height:78px!important}}
 .contact .btn.form{grid-column:1/-1;flex-direction:column;gap:2px;line-height:1.2;background:var(--y);border-color:var(--y);color:var(--ink);min-height:64px}
 .contact .btn.form span{font-size:12.5px;font-weight:600;opacity:.75}
-.dock{gap:8px}.dock .btn{flex:1 1 0;min-width:0}.dock .btn.y{flex:1.6 1 0}
 @media(max-width:600px){.apply{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.apply form,.ap-done{padding:20px 18px 26px}.ap-grid{grid-template-columns:1fr}}
 .refund{margin-top:14px}
 .refund summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;font-size:14px;font-weight:600;color:var(--sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--sub) 45%,transparent)}
@@ -843,7 +842,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 .bizline span::before{content:"·";margin:0 8px;color:#bdb5a6}
 .bizline br+span::before,.bizline .nb::before{content:none}
 .foot .stripe{margin-top:0!important}
-@media(max-width:860px){.foot{padding-bottom:0!important}body{padding-bottom:68px}}
+@media(max-width:860px){.foot{padding-bottom:0!important}}
 /* MOBILE fixes */
 @media(max-width:1000px){
  .logo img.logo-d{display:none}.logo img.logo-m{display:block!important;height:40px!important;width:auto}
@@ -966,12 +965,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 .biz p span::before{content:"|";margin:0 10px;color:#555}
 .biz .copy{margin-top:8px;color:#8a857c}
 @media(max-width:600px){.biz p span{display:block}.biz p span::before{display:none}}
-.dock{display:none}
-@media(max-width:860px){
- body{padding-bottom:76px}
- .dock{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
- .dock .btn{min-height:48px;font-size:16px}
-}
 </style>
 <footer class="foot"><div class="wrap frow">
   <p class="bizline"><img class="bizlogo" src="img/logo-dots.png" alt="다람별뮤직" width="158" height="48" loading="lazy"><span>대표자 염윤정</span><span>사업자등록번호 816-31-01131</span><span>통신판매업신고 2022-화성새솔-0055</span><br><span class="nb">경기도 화성시 만세구 꽃내음1길 21, 더원테라스 7층 701·702호</span><span>전화 0507-1485-3213</span><span>© 2026 DARAMSTAR MUSIC</span></p>
@@ -1040,7 +1033,6 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     <div class="ap-done-acts"><a class="btn y" href="https://pf.kakao.com/_LyAUb/chat" target="_blank" rel="noopener noreferrer">카카오톡으로도 남기기</a><button type="button" class="btn" data-close>닫기</button></div>
   </div>
 </dialog>
-<nav class="dock" aria-label="빠른 상담"><a class="btn" href="tel:050714853213">전화</a><a class="btn" href="https://pf.kakao.com/_LyAUb/chat" target="_blank" rel="noopener noreferrer">카톡</a><a class="btn y" href="#apply" data-apply="trial">체험 신청</a></nav>
 
 <style>
 /* TYPE: 한글 제목 Hahmlet · 영어 큰 제목 DM Serif Display · 나머지 Pretendard (3개) */
