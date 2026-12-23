@@ -981,7 +981,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     </fieldset>
     <div class="ap-grid">
       <label class="f"><span>이름 <i>*</i></span><input name="name" required autocomplete="name" placeholder="수강생 이름"></label>
-      <label class="f"><span>연락처 <i>*</i></span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="f"><span>연락처 <i>*</i><small data-show="winter">(학부모님 연락처)</small></span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
       <label class="f ap-age" data-show="trial winter"><span>나이 또는 학년 <small>학교 포함 · 성인은 비워 두세요</small></span><input name="age" placeholder="예) 새솔초 5학년"></label>
     </div>
     <div data-show="trial">
@@ -1006,12 +1006,13 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
       <label class="f ap-want"><span>다른 요일·시간을 원하면 <small>직접 적어 주세요</small></span><input name="wish" placeholder="예) 수요일 저녁 7시 이후"></label>
     </div>
     <div data-show="winter">
-      <fieldset class="chips"><legend>원하는 반 <small>초4~중3 · 1:3 그룹 6회 · 140,000원</small></legend>
-        <label><input type="radio" name="winterClass" value="월요반 오전 11시"><span>월 오전 11시</span></label>
-        <label><input type="radio" name="winterClass" value="월요반 오후 12시"><span>월 오후 12시</span></label>
-        <label><input type="radio" name="winterClass" value="월요반 오후 1시"><span>월 오후 1시</span></label>
-        <label><input type="radio" name="winterClass" value="토요반 오전 10시"><span>토 오전 10시</span></label>
-        <label><input type="radio" name="winterClass" value="토요반 오후 4시"><span>토 오후 4시</span></label>
+      <fieldset class="chips"><legend>원하는 반 <small>가능한 시간을 모두 체크해 주세요</small></legend>
+        <p class="ap-note">초4~중3 · 1:3 그룹 6회 · 140,000원</p>
+        <label><input type="checkbox" name="winterClass" value="월 11시"><span>월 오전 11시</span></label>
+        <label><input type="checkbox" name="winterClass" value="월 12시"><span>월 오후 12시</span></label>
+        <label><input type="checkbox" name="winterClass" value="월 1시"><span>월 오후 1시</span></label>
+        <label><input type="checkbox" name="winterClass" value="토 10시"><span>토 오전 10시</span></label>
+        <label><input type="checkbox" name="winterClass" value="토 4시"><span>토 오후 4시</span></label>
       </fieldset>
       <fieldset class="chips"><legend>기타가 있나요?</legend>
         <label><input type="radio" name="hasGuitar" value="있음"><span>있어요</span></label>
@@ -1077,6 +1078,7 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38
 .ap-kind input:checked+span i{background:var(--c)}
 .apply .chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .ap-ey{color:var(--yd)!important}
+.apply .ap-note{flex-basis:100%;width:100%;margin:-2px 0 4px;font-size:13px;color:var(--sub)}
 .btn .bi{flex:none}.hero .btn.ghost{background:#262522;border-color:#4a473f}.hero .btn.ghost:hover{border-color:#8a8475}
 @media(max-width:860px){.hero .acts .btn{gap:6px}.hero .acts .bi{width:16px;height:16px}}
 @media(max-width:600px){.hero .acts .btn{padding:0 8px;font-size:15px}.hero .acts .btn.y{flex:1.5 1 0}}
@@ -1146,8 +1148,8 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38
       return m?m.slice(1).join('-'):v;})(phone);
     var kind=form.querySelector('input[name=kind]:checked').dataset.k;
     var data={kind:fd.get('kind'),name:name,phone:phone,age:fd.get('age')||'',message:(fd.get('message')||'').trim(),page:location.href};
-    if(kind==='trial'){data.instrument=fd.get('instrument')||'';data.format=fd.get('format')||'';data.days=fd.getAll('slots').join(', ');data.times=(fd.get('wish')||'').trim();}
-    if(kind==='winter'){data.winterClass=fd.get('winterClass')||'';data.hasGuitar=fd.get('hasGuitar')||'';}
+    if(kind==='trial'){data.instrument=fd.get('instrument')||'';data.format=fd.get('format')||'';data.days=fd.getAll('slots').join(', ').replace(/오[전후] /g,'');data.times=(fd.get('wish')||'').trim();}
+    if(kind==='winter'){data.winterClass=fd.getAll('winterClass').join(', ');data.hasGuitar=fd.get('hasGuitar')||'';}
     if(!ENDPOINT){return fail('지금은 온라인 접수를 준비 중이에요. 카카오톡 상담으로 남겨 주세요.');}
     send.disabled=true; send.textContent='보내는 중…';
     fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
