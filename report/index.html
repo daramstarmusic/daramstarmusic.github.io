@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레슨 진도표 | 다람별뮤직</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/icon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#FFFDF8;--ink:#161616;--sub:#5A554D;--line:#E2DACB;--cream:#F6EBCB;--gold:#E0B03F;--y:#F2C230;--g:#2E8B5E;--b:#2F63D6;--r:#D9412F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-family:Hahmlet,"Noto Serif KR",serif;font-weight:800;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:24px}
+p{margin:0}
+.in{max-width:680px;margin:auto;padding-inline:20px}
+section{padding-block:36px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.five{display:flex;height:6px}.five i{flex:1}
+header .in{padding-block:14px}
+header{background:#fff}
+header img{display:block;height:46px;width:auto;margin:auto}
+</style>
+<div class="five" aria-hidden="true"><i style="background:var(--y)"></i><i style="background:var(--g)"></i><i style="background:var(--b)"></i><i style="background:var(--r)"></i><i style="background:var(--ink)"></i></div>
+<header><div class="in"><img alt="다람별뮤직" src="/img/logo.png"></div></header>
+
+<style>
+#gate{background:#151515;color:#fff;padding-block:64px 80px}
+#gate h1{font-size:34px}
+#gate p{color:#cfcac0;margin-top:14px}
+#gate form{margin-top:30px;display:grid;gap:12px;max-width:340px}
+#gate label{font-weight:700}
+#gate input{height:60px;border:2px solid #6b665d;border-radius:14px;background:#242424;color:#fff;text-align:center;font-size:28px;letter-spacing:.35em;padding-left:.35em}
+#gate form button{height:56px;border:0;border-radius:28px;background:var(--gold);color:#161616;font-weight:800;font-size:17px;cursor:pointer}
+#gate output{color:#ffb4a8;min-height:1.6em}
+</style>
+<main>
+<div id="gate"><div class="in">
+<h1>진도표를 보시려면<br>번호를 확인해 주세요</h1>
+<p>이 카카오톡을 받으신 휴대폰 번호의 뒤 4자리를 입력해 주세요.</p>
+<form id="f"><label for="last4">휴대폰 번호 뒤 4자리</label><input id="last4" inputmode="numeric" maxlength="4" autocomplete="off"><button id="go">진도표 보기</button><output id="msg" for="last4" role="status"></output></form>
+</div></div>
+
+<div id="report" hidden>
+<style>
+.top{background:#151515;color:#fff;padding-block:40px 34px}
+.top h1{font-size:clamp(32px,8.6vw,46px)}
+#who:focus{outline:none}
+.top .meta{color:#cfcac0;margin-top:12px}
+#sky{display:block;width:100%;height:auto;margin-top:18px}
+#sky text{font:700 13px "Pretendard Variable",Pretendard,sans-serif;text-anchor:middle}
+.now{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.now b{font:800 40px/1 Hahmlet,serif;color:var(--gold)}
+</style>
+<section class="top"><div class="in">
+<h1 id="who" tabindex="-1"></h1>
+<p class="meta" id="meta"></p>
+<svg id="sky" viewBox="0 0 640 270" role="img"></svg>
+<p class="now"><b id="cnt"></b><span id="cntText"></span></p>
+</div></section>
+
+<style>
+.sum{background:var(--cream)}
+.sum p{margin-top:14px;font-size:18px;line-height:1.75}
+.sum small{display:block;margin-top:16px;font-size:14px;color:var(--sub)}
+</style>
+<section class="sum"><div class="in">
+<h2>이번 학기에 배운 내용</h2>
+<p id="sumText" style="white-space:pre-line"></p>
+<small>담당 선생님의 수업 기록을 바탕으로 정리하고, 원장이 확인했습니다.</small>
+</div></section>
+
+<style>
+#log{list-style:none;margin:18px 0 0;padding:0}
+#log li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding-block:18px;border-top:1px solid var(--line)}
+#log b{font:800 24px/1.3 Hahmlet,serif}
+#log span{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:15px}
+#log em{font-style:normal;font-weight:700;font-size:14px;border-radius:12px;padding:1px 10px;color:#fff}
+#log p{margin-top:4px;font-size:17px;white-space:pre-line}
+.none{margin-top:14px;color:var(--sub)}
+#left{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+#left li{border:1px solid var(--ink);border-radius:20px;padding:5px 14px}
+.next{border-top:1px solid var(--line)}
+.next p{color:var(--sub);margin-top:14px;font-size:15px}
+</style>
+<section><div class="in"><h2>회차별 수업 기록</h2><ol id="log"></ol><p class="none" id="noLog" hidden>아직 기록된 수업이 없습니다.</p></div></section>
+<section class="next" id="nextBox"><div class="in"><h2>남은 수업</h2><ul id="left"></ul><p>일정은 사정에 따라 바뀔 수 있습니다.</p></div></section>
+
+<style>
+.ask{background:#151515;color:#fff}
+.ask p{color:#cfcac0;margin-top:10px}
+.ask a{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:22px;border-radius:28px;background:#FEE500;color:#191600;font-weight:800;text-decoration:none}
+.ask small{display:block;margin-top:28px;color:#a8a297;font-size:14px}
+</style>
+<section class="ask"><div class="in">
+<h2>궁금한 점이 있으신가요?</h2>
+<p>진도나 연습 방법, 일정 변경은 카카오톡으로 편하게 문의해 주세요.</p>
+<a href="http://pf.kakao.com/_LyAUb" target="_blank" rel="noopener">다람별뮤직 카카오톡 채널</a>
+<small>너와 나의 별, 화음이 되다 · 다람별뮤직</small>
+</div></section>
+</div>
+</main>
+
+<script>
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzR-wTmUilsKsnsLhMpdey-93UGZ0Aqr8X2Ub24tFJOM96ALYn5fF78ENR1B6ZwR3sw/exec';
+const $=i=>document.getElementById(i);
+const code=new URLSearchParams(location.search).get('k')||'';
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MSG={number:'번호가 다릅니다. 카카오톡을 받으신 휴대폰의 뒤 4자리인지 확인해 주세요.',locked:'번호를 여러 번 틀려 잠시 닫혔습니다. 1시간 뒤에 다시 열어 주세요.',expired:'보관 기간이 지난 진도표입니다. 카카오톡 채널로 문의해 주세요.',link:'주소가 올바르지 않습니다. 카카오톡의 “진도표 보기” 버튼으로 다시 열어 주세요.',server:'지금은 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.'};
+const dt=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return v||'';return +m[2]+'/'+ +m[3]+' ('+'일월화수목금토'[new Date(+m[1],m[2]-1,+m[3]).getDay()]+')'};
+const col={출석:'var(--g)',보강:'var(--b)',결석:'var(--r)',미보강:'#5A554D',휴강:'#5A554D'};
+const tone=['#F2C230','#4DB381','#6C95FF','#FF7A68','#FFFFFF'];
+const star=(x,y,r)=>Array.from({length:10},(_,k)=>{const a=Math.PI*k/5-Math.PI/2,q=k%2?r*.46:r;return (x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)}).join(' ');
+const Y=[190,112,160,72,132,58,150,92,182,108,166,70];
+function draw(r){
+ const E=r.entries,past=E.filter(e=>e.status),left=E.filter(e=>!e.status),ok=e=>e.status==='출석'||e.status==='보강';
+ $('who').innerHTML=esc(r.name)+'님의<br>'+esc(r.term.replace(/^\d{4}년 /,''))+' 진도표';
+ $('meta').textContent=[r.term,r.part,r.type,(r.day+' '+r.time).trim(),r.teacher+' 선생님'].filter(Boolean).join(' · ');
+ $('cnt').textContent=r.done+'회';$('cntText').textContent='수업했습니다 (총 '+r.count+'회)';
+ $('sky').setAttribute('aria-label','총 '+r.count+'회 중 '+r.done+'회 수업했습니다');
+ const n=E.length,pts=E.map((_,i)=>[n>1?40+i*566/(n-1):320,Y[i%12]]),last=E.reduce((a,e,i)=>e.status?i:a,-1);
+ $('sky').innerHTML=pts.slice(1).map((p,i)=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${p[0]}" y2="${p[1]}" stroke="${i<last?'#E0B03F':'#6b665d'}" stroke-width="${i<last?3:2}" ${i<last?'':'stroke-dasharray="2 8" stroke-linecap="round"'}/>`).join('')
+  +pts.map((p,i)=>ok(E[i])?`<polygon points="${star(p[0],p[1],i===last?27:20)}" fill="${tone[i%5]}" stroke="#151515" stroke-width="5" paint-order="stroke"/><text x="${p[0]}" y="${p[1]+46}" fill="#fff" style="font-size:19px">${+E[i].n}회</text>`
+  :`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#151515" stroke="${E[i].status?'#E0B03F':'#8d877c'}" stroke-width="2.5"/>`).join('');
+ $('sumText').textContent=r.summary;
+ $('log').innerHTML=past.map(e=>`<li><b>${+e.n}회</b><div><span>${esc(dt(e.status==='보강'&&e.makeup?e.makeup:e.date))}<em style="background:${col[e.status]||'#5A554D'}">${esc(e.status)}</em></span>${e.status!=='보강'&&e.makeup?`<span>보강일 ${esc(dt(e.makeup))}</span>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></li>`).join('');
+ $('noLog').hidden=past.length>0;
+ const dates=left.map(e=>e.date).filter(Boolean);
+ $('left').innerHTML=dates.map(d=>`<li>${esc(dt(d))}</li>`).join('');$('nextBox').hidden=!dates.length;
+ $('gate').hidden=true;$('report').hidden=false;scrollTo(0,0);$('who').focus({preventScroll:true});
+}
+const stop=m=>{$('msg').textContent=m;$('last4').disabled=$('go').disabled=true};
+if(!/^[a-f0-9]{40}$/.test(code))stop(MSG.link);
+$('f').onsubmit=async e=>{e.preventDefault();const v=$('last4').value.trim();
+ if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
+ $('go').disabled=true;$('go').textContent='불러오는 중';$('msg').textContent='';
+ try{const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:v})});
+  const j=await res.json();if(j.ok)draw(j.report);else $('msg').textContent=MSG[j.error]||MSG.server}
+ catch(_){$('msg').textContent=MSG.server}
+ $('go').disabled=false;$('go').textContent='진도표 보기'};
+}
+</script>
+</body>
+</html>
