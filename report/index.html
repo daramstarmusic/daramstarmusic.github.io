@@ -58,15 +58,16 @@ header img{display:block;height:68px;width:auto;margin:auto}
 .top h1{font-size:clamp(32px,8.6vw,46px)}
 #who:focus{outline:none}
 .top .meta{color:#cfcac0;margin-top:12px}
-#sky{display:block;width:100%;height:auto;margin-top:18px}
-#sky text{font:700 13px "Pretendard Variable",Pretendard,sans-serif;text-anchor:middle}
+#sky{display:block;width:100%;max-width:520px;height:auto;margin:12px auto 0}
+.skyname{text-align:center;color:#cfcac0;margin-top:4px}
 .now{display:flex;align-items:baseline;gap:10px;margin-top:10px}
 .now b{font:800 40px/1 Hahmlet,serif;color:var(--gold)}
 </style>
 <section class="top"><div class="in">
 <h1 id="who" tabindex="-1"></h1>
 <p class="meta" id="meta"></p>
-<svg id="sky" viewBox="0 0 640 270" role="img"></svg>
+<svg id="sky" viewBox="0 0 640 480" role="img"></svg>
+<p class="skyname" id="skyName"></p>
 <p class="now"><b id="cnt"></b><span id="cntText"></span></p>
 </div></section>
 
@@ -123,17 +124,21 @@ const dt=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return v||'';
 const col={출석:'var(--g)',보강:'var(--b)',결석:'var(--r)',미보강:'#5A554D',휴강:'#5A554D'};
 const tone=['#F2C230','#4DB381','#6C95FF','#FF7A68','#FFFFFF'];
 const star=(x,y,r)=>Array.from({length:10},(_,k)=>{const a=Math.PI*k/5-Math.PI/2,q=k%2?r*.46:r;return (x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)}).join(' ');
-const Y=[190,112,160,72,132,58,150,92,182,108,166,70];
+// 학기별 별자리: 이름, 별 12개의 자리(수업 순서), 잇는 선
+const SKY={"봄":["사자자리",[[590,148],[534,139],[507,105],[419,151],[408,209],[458,256],[455,334],[566,365],[196,274],[151,353],[50,277],[203,191]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[6,8],[8,9],[8,10],[10,11],[11,4],[8,11]]],"여름":["백조자리",[[551,435],[519,403],[479,363],[458,331],[380,252],[330,172],[89,398],[206,392],[301,344],[484,176],[513,68],[540,35]],[[0,1],[1,2],[2,3],[3,4],[4,5],[6,7],[7,8],[8,4],[4,9],[9,10],[10,11]]],"가을":["페가수스자리",[[590,374],[496,433],[382,370],[357,342],[298,302],[50,288],[94,81],[306,117],[371,87],[473,37],[349,168],[489,153]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,4],[7,8],[8,9],[7,10],[10,11]]],"겨울":["오리온자리",[[377,410],[318,271],[291,299],[257,315],[243,435],[214,158],[294,118],[333,176],[475,163],[458,238],[185,122],[165,35]],[[0,1],[1,2],[2,3],[3,4],[3,5],[5,6],[6,7],[7,1],[7,8],[8,9],[5,10],[10,11]]]};
 function draw(r){
  const E=r.entries,past=E.filter(e=>e.status),left=E.filter(e=>!e.status),ok=e=>e.status==='출석'||e.status==='보강';
  $('who').innerHTML=esc(r.name)+'님의<br>'+esc(r.term.replace(/^\d{4}년 /,''))+' 진도표';
  $('meta').textContent=[r.term,r.part,r.type,(r.day+' '+r.time).trim(),r.teacher+' 선생님'].filter(Boolean).join(' · ');
  $('cnt').textContent=r.done+'회';$('cntText').textContent='수업했습니다 (총 '+r.count+'회)';
- $('sky').setAttribute('aria-label','총 '+r.count+'회 중 '+r.done+'회 수업했습니다');
- const n=E.length,pts=E.map((_,i)=>[n>1?40+i*566/(n-1):320,Y[i%12]]),last=E.reduce((a,e,i)=>e.status?i:a,-1);
- $('sky').innerHTML=pts.slice(1).map((p,i)=>`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${p[0]}" y2="${p[1]}" stroke="${i<last?'#E0B03F':'#6b665d'}" stroke-width="${i<last?3:2}" ${i<last?'':'stroke-dasharray="2 8" stroke-linecap="round"'}/>`).join('')
-  +pts.map((p,i)=>ok(E[i])?`<polygon points="${star(p[0],p[1],i===last?27:20)}" fill="${tone[i%5]}" stroke="#151515" stroke-width="5" paint-order="stroke"/><text x="${p[0]}" y="${p[1]+46}" fill="#fff" style="font-size:19px">${+E[i].n}회</text>`
-  :`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#151515" stroke="${E[i].status?'#E0B03F':'#8d877c'}" stroke-width="2.5"/>`).join('');
+ const [skyName,P,L]=SKY[(/봄|여름|가을|겨울/.exec(r.term)||['겨울'])[0]],gap=Math.max(0,12-E.length),last=E.reduce((a,e,i)=>ok(e)?i+gap:a,-1);
+ // 12회보다 적게 등록하면 모자란 별은 처음부터 켜 둔다. 결석·미보강은 빈 동그라미로 남는다.
+ const lit=P.map((_,i)=>i<gap||!!(E[i-gap]&&ok(E[i-gap]))),full=E.length>0&&lit.every(Boolean);
+ $('sky').innerHTML=L.map(([a,b])=>{const o=lit[a]&&lit[b];return `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${o?'#E0B03F':'#6b665d'}" stroke-width="${o?3:2}" ${o?'':'stroke-dasharray="2 8" stroke-linecap="round"'}/>`}).join('')
+  +P.map((p,i)=>i<gap?`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#E0B03F" stroke="#151515" stroke-width="5" paint-order="stroke"/>`:lit[i]?`<polygon points="${star(p[0],p[1],i===last&&!full?23:17)}" fill="${tone[(i-gap)%5]}" stroke="#151515" stroke-width="5" paint-order="stroke"/>`
+  :`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#151515" stroke="${E[i-gap].status?'#E0B03F':'#8d877c'}" stroke-width="2.5"/>`).join('');
+ $('skyName').textContent=full?skyName+'를 완성했습니다':r.term.replace(/^\d{4}년 /,'')+' 별자리 · '+skyName;
+ $('sky').setAttribute('aria-label',skyName+' 그림. 총 '+r.count+'회 중 '+r.done+'회 수업했습니다');
  $('sumText').textContent=r.summary;
  $('log').innerHTML=past.map(e=>`<li><b>${+e.n}회</b><div><span>${esc(dt(e.status==='보강'&&e.makeup?e.makeup:e.date))}<em style="background:${col[e.status]||'#5A554D'}">${esc(e.status)}</em></span>${e.status!=='보강'&&e.makeup?`<span>보강일 ${esc(dt(e.makeup))}</span>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></li>`).join('');
  $('noLog').hidden=past.length>0;
