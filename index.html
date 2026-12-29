@@ -33,7 +33,7 @@
   "url":"https://daramstarmusic.com/",
   "telephone":"+82-507-1485-3213",
   "image":"https://daramstarmusic.com/img/og.jpg",
-  "logo":"https://daramstarmusic.com/img/logo.png",
+  "logo":"https://daramstarmusic.com/img/logo-dots.png",
   "founder":{"@type":"Person","name":"염윤정"},
   "address":{"@type":"PostalAddress","streetAddress":"꽃내음1길 21, 더원테라스 7층 701·702호","addressLocality":"화성시 만세구","addressRegion":"경기도","addressCountry":"KR"},
   "geo":{"@type":"GeoCoordinates","latitude":37.2840632,"longitude":126.8178561},
@@ -129,7 +129,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 <script>(function(n){if(n>=Date.parse("2027-01-04T00:00:00+09:00"))document.getElementById("wband").remove();else if(n>=Date.parse("2026-12-28T00:00:00+09:00"))document.getElementById("wbd").textContent="1/3(일) 마감"})(Date.now())</script>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#home" aria-label="다람별뮤직 처음으로"><img class="logo-d" src="img/logo-dots.png" alt="다람별뮤직" width="230" height="70"><img class="logo-m" src="img/logo.png" alt="" width="113" height="34" style="display:none"></a>
+    <a class="logo" href="#home" aria-label="다람별뮤직 처음으로"><img class="logo-d" src="img/logo-dots.png" alt="다람별뮤직" width="230" height="70"><img class="logo-m" src="img/logo-dots.png" alt="다람별뮤직" width="197" height="60" style="display:none"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#lesson" style="--c:var(--y)"><i></i><span><b>LESSON</b><small>레슨</small></span></a><a href="#studio" style="--c:var(--g)"><i></i><span><b>STUDIO</b><small>연습실</small></span></a><a href="#creative" style="--c:var(--b)"><i></i><span><b>CREATIVE</b><small>창작공간</small></span></a><a href="#record" style="--c:var(--r)"><i></i><span><b>RECORD</b><small>음반 제작</small></span></a><a href="#concert" style="--c:var(--k)"><i></i><span><b>CONCERT</b><small>공연</small></span></a>
     </nav>
@@ -863,7 +863,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 @media(max-width:860px){.foot{padding-bottom:0!important}}
 /* MOBILE fixes */
 @media(max-width:1000px){
- .logo img.logo-d{display:none}.logo img.logo-m{display:block!important;height:40px!important;width:auto}
+ .logo img.logo-d{display:none}.logo img.logo-m{display:block!important;height:min(60px,15vw)!important;width:auto}
 }
 @media(max-width:900px){
  .sky{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin-top:28px}
