@@ -110,10 +110,14 @@ header img{display:block;height:68px;width:auto;margin:auto}
 .none{margin-top:14px;color:var(--sub)}
 #left{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
 #left li{border:1px solid var(--ink);border-radius:20px;padding:5px 14px}
+.tally{margin-top:8px;padding:22px 20px;border-radius:18px;background:var(--cream)}
+.tally h3{margin:0;font-size:15px;font-weight:700;color:var(--sub)}
+.tally p{margin-top:6px;font-size:21px;line-height:1.5;font-weight:800}
+.tally span{display:inline-block}
 .next{border-top:1px solid var(--line)}
 .next p{color:var(--sub);margin-top:14px;font-size:15px}
 </style>
-<section><div class="in"><h2>회차별 수업 기록</h2><ol id="log"></ol><p class="none" id="noLog" hidden>아직 기록된 수업이 없습니다.</p></div></section>
+<section><div class="in"><h2>회차별 수업 기록</h2><ol id="log"></ol><p class="none" id="noLog" hidden>아직 기록된 수업이 없습니다.</p><div class="tally" id="tally" hidden><h3>수업 횟수 안내</h3><p id="tallyText"></p></div></div></section>
 <section class="next" id="nextBox"><div class="in"><h2>남은 수업</h2><ul id="left"></ul><p>일정은 사정에 따라 바뀔 수 있습니다.</p></div></section>
 
 <style>
@@ -164,7 +168,8 @@ function draw(r){
  $('log').innerHTML=past.map(e=>`<li><b>${+e.n}회</b><div><span>${esc(dt(e.status==='보강'&&e.makeup?e.makeup:e.date))}<em style="background:${col[e.status]||'#5A554D'}">${esc(e.status)}</em></span>${e.status!=='보강'&&e.makeup?`<span>보강일 ${esc(dt(e.makeup))}</span>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></li>`).join('');
  $('noLog').hidden=past.length>0;
  const dates=left.map(e=>e.date).filter(Boolean);
- $('left').innerHTML=dates.map(d=>`<li>${esc(dt(d))}</li>`).join('');$('nextBox').hidden=!dates.length;
+ $('left').innerHTML=dates.map(d=>`<li>${esc(dt(d))}</li>`).join('');$('nextBox').hidden=!dates.length||!!(r.closing&&!r.closing.includes('남음'));
+ $('tally').hidden=!r.closing;$('tallyText').innerHTML=String(r.closing||'').split(' / ').map(x=>'<span>'+esc(x)+'</span>').join(' / ');
  $('gate').hidden=true;$('report').hidden=false;scrollTo(0,0);$('who').focus({preventScroll:true});
 }
 let pin='';
