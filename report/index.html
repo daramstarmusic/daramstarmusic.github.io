@@ -84,15 +84,20 @@ header img{display:block;height:68px;width:auto;margin:auto}
 
 <style>
 .film{background:#151515;color:#fff}
-.film p{color:#cfcac0;margin-top:10px}
-.film a{display:flex;align-items:center;gap:16px;min-height:96px;margin-top:20px;padding:16px 20px;border-radius:18px;background:var(--gold);color:#161616;font-weight:800;font-size:19px;text-decoration:none}
-.film a svg{flex:none;width:56px;height:56px}
-.film small{display:block;margin-top:16px;color:#cfcac0;font-size:14px}
+.film button{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;margin-top:20px;padding:16px 20px;border:0;border-radius:18px;background:var(--gold);color:#161616;font-weight:800;font-size:19px;text-align:left;cursor:pointer}
+.film button:disabled{opacity:1;cursor:default}
+.film button svg{flex:none;width:56px;height:56px}
+.film button small{display:block;margin:2px 0 0;color:#3b2f10;font-size:14px;font-weight:500}
+.film video{display:block;width:100%;max-height:78vh;margin-top:20px;border-radius:14px;background:#000}
+.film progress{display:block;width:100%;height:8px;margin-top:14px;accent-color:var(--gold)}
+.film .note{margin-top:16px;color:#cfcac0;font-size:14px}
 </style>
 <section class="film" id="film" hidden><div class="in">
 <h2>이번 학기 연주 영상</h2>
-<a id="filmLink"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#161616"/><path d="M22 17v22l18-11z" fill="#E0B03F"/></svg>연주 영상 보기</a>
-<small>누르면 영상 화면으로 바뀝니다. 다 보신 뒤 뒤로 가기를 누르면 진도표로 돌아옵니다. 90일 동안 보실 수 있고, 함께 배우는 친구가 나올 수 있으니 다른 곳에 올리지 말아 주세요.</small>
+<button id="filmGo" type="button"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#161616"/><path d="M22 17v22l18-11z" fill="#E0B03F"/></svg><span><span id="filmText">연주 영상 보기</span><small id="filmSize"></small></span></button>
+<progress id="filmBar" max="100" value="0" hidden aria-label="영상 받는 중"></progress>
+<video id="filmV" controls playsinline hidden></video>
+<p class="note">90일 동안 보실 수 있습니다. 함께 배우는 친구가 나올 수 있으니 다른 곳에 올리지 말아 주세요.</p>
 </div></section>
 
 <style>
@@ -153,23 +158,36 @@ function draw(r){
  $('skyName').textContent=full?skyName+'를 완성했습니다':r.term.replace(/^\d{4}년 /,'')+' 별자리 · '+skyName;
  $('sky').setAttribute('aria-label',skyName+' 그림. 총 '+r.count+'회 중 '+r.done+'회 수업했습니다');
  $('sumText').textContent=r.summary;
- const vid=r.video&&/^[\w-]{10,100}$/.test(r.video.id||'')?r.video.id:'';
- if(vid)$('filmLink').href='https://drive.google.com/file/d/'+vid+'/view';
- $('film').hidden=!vid;
+ const size=r.video&&Number(r.video.size)||0;
+ $('film').hidden=!size;$('filmSize').textContent='약 '+Math.max(1,Math.round(size/1048576))+'MB · 와이파이에서 보시면 좋습니다';
+ $('filmGo').onclick=()=>film(size);
  $('log').innerHTML=past.map(e=>`<li><b>${+e.n}회</b><div><span>${esc(dt(e.status==='보강'&&e.makeup?e.makeup:e.date))}<em style="background:${col[e.status]||'#5A554D'}">${esc(e.status)}</em></span>${e.status!=='보강'&&e.makeup?`<span>보강일 ${esc(dt(e.makeup))}</span>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></li>`).join('');
  $('noLog').hidden=past.length>0;
  const dates=left.map(e=>e.date).filter(Boolean);
  $('left').innerHTML=dates.map(d=>`<li>${esc(dt(d))}</li>`).join('');$('nextBox').hidden=!dates.length;
  $('gate').hidden=true;$('report').hidden=false;scrollTo(0,0);$('who').focus({preventScroll:true});
 }
+let pin='';
+const ask=b=>fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:pin,...b})}).then(r=>r.json());
+// 영상은 3MB씩 나눠 받아 이 화면 안에서 재생한다. 공개 주소가 없다.
+async function film(size){
+ const PART=3*1048576,n=Math.ceil(size/PART),out=Array(n),btn=$('filmGo'),bar=$('filmBar');let next=0,done=0;
+ btn.disabled=true;$('filmText').textContent='영상을 받는 중입니다';bar.hidden=false;bar.value=2;
+ const one=async i=>{for(let t=0;;t++){try{const j=await ask({part:i});if(!j.ok)throw new Error(j.error);
+   const b=atob(j.data),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u}
+  catch(e){if(t>=2)throw e;await new Promise(r=>setTimeout(r,1200*(t+1)))}}};
+ const work=async()=>{while(next<n){const i=next++;out[i]=await one(i);bar.value=Math.round(++done/n*100);$('filmText').textContent='영상을 받는 중입니다 '+Math.round(done/n*100)+'%'}};
+ try{await Promise.all([work(),work(),work(),work()]);
+  const v=$('filmV');v.src=URL.createObjectURL(new Blob(out,{type:'video/mp4'}));v.hidden=false;btn.hidden=bar.hidden=true;v.focus();v.play().catch(()=>{})}
+ catch(_){btn.disabled=false;bar.hidden=true;$('filmText').textContent='받지 못했습니다. 다시 눌러 주세요'}
+}
 const stop=m=>{$('msg').textContent=m;$('last4').disabled=$('go').disabled=true};
 if(!/^[a-f0-9]{40}$/.test(code))stop(MSG.link);
-else try{const r=JSON.parse(sessionStorage.getItem('r'+code)||'null');if(r)draw(r)}catch(_){}
 $('f').onsubmit=async e=>{e.preventDefault();const v=$('last4').value.trim();
  if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
  $('go').disabled=true;$('go').textContent='불러오는 중';$('msg').textContent='';
  try{const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:v})});
-  const j=await res.json();if(j.ok){draw(j.report);try{sessionStorage.setItem('r'+code,JSON.stringify(j.report))}catch(_){}}else $('msg').textContent=MSG[j.error]||MSG.server}
+  const j=await res.json();if(j.ok){pin=v;draw(j.report)}else $('msg').textContent=MSG[j.error]||MSG.server}
  catch(_){$('msg').textContent=MSG.server}
  $('go').disabled=false;$('go').textContent='진도표 보기'};
 }
