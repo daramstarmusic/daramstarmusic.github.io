@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>겨울방학 통기타 특강 등록 안내서 | 다람별뮤직</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="수업 날짜 6회와 배우는 코드, 결석 안내, 오시는 길을 확인해 주세요.">
+<meta name="description" content="수업 날짜 6회와 배우는 곡, 코드, 결석 안내, 오시는 길을 확인해 주세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="겨울방학 통기타 특강 등록 안내서">
-<meta property="og:description" content="수업 날짜 6회와 배우는 코드, 결석 안내, 오시는 길을 확인해 주세요.">
+<meta property="og:description" content="수업 날짜 6회와 배우는 곡, 코드, 결석 안내, 오시는 길을 확인해 주세요.">
 <meta property="og:image" content="https://daramstarmusic.com/img/winter-guide-og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -35,6 +35,7 @@ header p{margin-top:14px;color:var(--sub)}
 section{padding-top:50px}h2{font-family:var(--ko);font-weight:800;font-size:26px;letter-spacing:-.04em;margin-bottom:12px}
 .ds{border-top:2px solid var(--ink)}.ds li{display:grid;grid-template-columns:46px 1fr auto;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .ds i{font-style:normal;font-weight:700;color:var(--gold);font-size:15.5px}.ds b{font-weight:800;font-size:19px}.ds span{font-weight:600;color:var(--sub);font-size:16px;text-align:right}
+.ds em{grid-column:2/-1;font-style:normal;font-size:16px;line-height:1.5;margin-top:-6px}
 .n{margin-top:12px;color:var(--sub);font-size:15.5px}
 dl{border-top:2px solid var(--ink)}dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}dt{font-weight:800;color:var(--gold)}dd b{font-weight:800}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:800;font-size:16.5px}.btn.k{background:#F2C230;border-color:#F2C230}.btn.one{grid-column:1/-1}
@@ -67,14 +68,15 @@ footer.w{margin-top:58px}footer{text-align:center;padding:0 0 30px;color:var(--s
 <div class="stripe" aria-hidden="true"></div>
 <script>
 (function(){
+  var SONG=['엄마돼지 아기돼지 · 비행기 · 또 만나요','뚱보 아저씨 · 꿀벌의 행진 · 나비야','쿵따리 샤바라 · 코끼리 아저씨 · 울면 안 돼','보물 · 열 꼬마 인디언 · 고요한 밤 거룩한 밤','비비디 바비디 부 · 올챙이와 개구리 · 매직카펫 라이드','루돌프 사슴코 · 창밖을 보라'];
   var CODE=['A · E','E7','D','A7','코드 연결 · D7','Em · B7'];
   var M={w:'월',n:'월요일',d:['1월 11일','1월 18일','1월 25일','2월 1일','2월 15일','2월 22일'],off:'2월 8일은 설 연휴로 쉽니다.'};
   var S={w:'토',n:'토요일',d:['1월 9일','1월 16일','1월 23일','1월 30일','2월 13일','2월 20일'],off:'2월 6일은 설 연휴로 쉽니다.'};
   var C={mon11:[M,'오전 11시','오전 11시 ~ 11시 50분'],mon12:[M,'오후 12시','오후 12시 ~ 12시 50분'],mon13:[M,'오후 1시','오후 1시 ~ 1시 50분'],mon17:[M,'오후 5시','오후 5시 ~ 5시 50분'],sat10:[S,'오전 10시','오전 10시 ~ 10시 50분'],sat16:[S,'오후 4시','오후 4시 ~ 4시 50분']};
-  function list(g){return '<ol class="ds">'+g.d.map(function(x,i){return '<li><i>'+(i+1)+'회</i><b>'+x+'('+g.w+')</b><span>'+CODE[i]+'</span></li>'}).join('')+'</ol><p class="n">'+g.off+' 쉬는 날은 6회에 포함되지 않습니다.<br>커리큘럼은 수업 상황에 따라 일부 변경될 수 있습니다.</p>'}
+  function list(g){return '<ol class="ds">'+g.d.map(function(x,i){return '<li><i>'+(i+1)+'회</i><b>'+x+'('+g.w+')</b><span>'+CODE[i]+'</span><em>'+SONG[i]+'</em></li>'}).join('')+'</ol><p class="n">'+g.off+' 쉬는 날은 6회에 포함되지 않습니다.<br>커리큘럼은 수업 상황에 따라 일부 변경될 수 있습니다.</p>'}
   var k=(new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=Object.prototype.hasOwnProperty.call(C,k)?C[k]:null,el=document.getElementById('days');
-  if(c){document.getElementById('first').hidden=false;document.getElementById('f-d').innerHTML='2027년 '+c[0].d[0]+'('+c[0].w+')<br>'+c[1];document.getElementById('f-t').textContent=c[0].n+'반 · '+c[2];el.innerHTML='<h2>6회 수업 날짜와 배우는 코드</h2>'+list(c[0])}
-  else el.innerHTML='<h2>월요반 6회 날짜와 배우는 코드</h2>'+list(M)+'<h2 style="margin-top:44px">토요반 6회 날짜와 배우는 코드</h2>'+list(S);
+  if(c){document.getElementById('first').hidden=false;document.getElementById('f-d').innerHTML='2027년 '+c[0].d[0]+'('+c[0].w+')<br>'+c[1];document.getElementById('f-t').textContent=c[0].n+'반 · '+c[2];el.innerHTML='<h2>6회 수업 날짜와 배우는 곡 · 코드</h2>'+list(c[0])}
+  else el.innerHTML='<h2>월요반 6회 날짜와 곡 · 코드</h2>'+list(M)+'<h2 style="margin-top:44px">토요반 6회 날짜와 곡 · 코드</h2>'+list(S);
 })();
 </script>
 </body>
