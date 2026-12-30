@@ -57,7 +57,8 @@ header img{display:block;height:68px;width:auto;margin:auto}
 .top{background:#151515;color:#fff;padding-block:40px 34px}
 .top h1{font-size:clamp(32px,8.6vw,46px)}
 #who:focus{outline:none}
-.top .meta{color:#cfcac0;margin-top:12px}
+.top .meta{color:#cfcac0;margin-top:14px}
+.top .meta b{display:block;margin-top:4px;color:#fff;font-size:20px;font-weight:700;line-height:1.45}
 #sky{display:block;width:100%;max-width:520px;height:auto;margin:12px auto 0}
 .skyname{text-align:center;color:#cfcac0;margin-top:4px}
 .now{display:flex;align-items:baseline;gap:10px;margin-top:10px}
@@ -79,7 +80,7 @@ header img{display:block;height:68px;width:auto;margin:auto}
 <section class="sum"><div class="in">
 <h2>이번 학기에 배운 내용</h2>
 <p id="sumText" style="white-space:pre-line"></p>
-<small>담당 선생님의 수업 기록을 바탕으로 정리하고, 원장이 확인했습니다.</small>
+<small>담당 선생님의 수업 기록을 바탕으로 정리하고, 다람별쌤이 확인했습니다.</small>
 </div></section>
 
 <style>
@@ -121,17 +122,9 @@ header img{display:block;height:68px;width:auto;margin:auto}
 <section class="next" id="nextBox"><div class="in"><h2>남은 수업</h2><ul id="left"></ul><p>일정은 사정에 따라 바뀔 수 있습니다.</p></div></section>
 
 <style>
-.ask{background:#151515;color:#fff}
-.ask p{color:#cfcac0;margin-top:10px}
-.ask a{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:22px;border-radius:28px;background:#FEE500;color:#191600;font-weight:800;text-decoration:none}
-.ask small{display:block;margin-top:28px;color:#a8a297;font-size:14px}
+.end{background:#151515;color:#cfcac0;text-align:center;font-size:14px;padding-block:28px}
 </style>
-<section class="ask"><div class="in">
-<h2>궁금한 점이 있으신가요?</h2>
-<p>진도나 연습 방법, 일정 변경은 카카오톡으로 편하게 문의해 주세요.</p>
-<a href="http://pf.kakao.com/_LyAUb" target="_blank" rel="noopener">다람별뮤직 카카오톡 채널</a>
-<small>너와 나의 별, 화음이 되다 · 다람별뮤직</small>
-</div></section>
+<section class="end"><div class="in">너와 나의 별, 화음이 되다 · 다람별뮤직</div></section>
 </div>
 </main>
 
@@ -151,7 +144,7 @@ const SKY={"봄":["사자자리",[[590,148],[534,139],[507,105],[419,151],[408,2
 function draw(r){
  const E=r.entries,past=E.filter(e=>e.status),left=E.filter(e=>!e.status),ok=e=>e.status==='출석'||e.status==='보강';
  $('who').innerHTML=esc(r.name)+'님의<br>'+esc(r.term.replace(/^\d{4}년 /,''))+' 진도표';
- $('meta').textContent=[r.term,r.part,r.type,(r.day+' '+r.time).trim(),r.teacher+' 선생님'].filter(Boolean).join(' · ');
+ $('meta').innerHTML=esc([r.term,r.part,r.type].filter(Boolean).join(' · '))+'<b>'+esc([(r.day+' '+r.time).trim(),r.teacher&&'담당 '+r.teacher+' 선생님'].filter(Boolean).join(' · '))+'</b>';
  $('cnt').textContent=r.done+'회';$('cntText').textContent='수업했습니다 (총 '+r.count+'회)';
  const [skyName,P,L]=SKY[(/봄|여름|가을|겨울/.exec(r.term)||['겨울'])[0]],gap=Math.max(0,12-E.length),last=E.reduce((a,e,i)=>ok(e)?i+gap:a,-1);
  // 12회보다 적게 등록하면 모자란 별은 처음부터 켜 둔다. 결석·미보강은 빈 동그라미로 남는다.
