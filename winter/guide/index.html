@@ -73,7 +73,7 @@ footer.w{margin-top:58px}footer{text-align:center;padding:0 0 30px;color:var(--s
   var C={mon11:[M,'오전 11시','오전 11시 ~ 11시 50분'],mon12:[M,'오후 12시','오후 12시 ~ 12시 50분'],mon13:[M,'오후 1시','오후 1시 ~ 1시 50분'],mon17:[M,'오후 5시','오후 5시 ~ 5시 50분'],sat10:[S,'오전 10시','오전 10시 ~ 10시 50분'],sat16:[S,'오후 4시','오후 4시 ~ 4시 50분']};
   function list(g){return '<ol class="ds">'+g.d.map(function(x,i){return '<li><i>'+(i+1)+'회</i><b>'+x+'('+g.w+')</b><span>'+CODE[i]+'</span></li>'}).join('')+'</ol><p class="n">'+g.off+' 쉬는 날은 6회에 포함되지 않습니다.<br>커리큘럼은 수업 상황에 따라 일부 변경될 수 있습니다.</p>'}
   var k=(new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=Object.prototype.hasOwnProperty.call(C,k)?C[k]:null,el=document.getElementById('days');
-  if(c){document.getElementById('first').hidden=false;document.getElementById('f-d').textContent=c[0].d[0]+'('+c[0].w+') '+c[1];document.getElementById('f-t').textContent=c[0].n+'반 · '+c[2];el.innerHTML='<h2>6회 수업 날짜와 배우는 코드</h2>'+list(c[0])}
+  if(c){document.getElementById('first').hidden=false;document.getElementById('f-d').innerHTML='2027년 '+c[0].d[0]+'('+c[0].w+')<br>'+c[1];document.getElementById('f-t').textContent=c[0].n+'반 · '+c[2];el.innerHTML='<h2>6회 수업 날짜와 배우는 코드</h2>'+list(c[0])}
   else el.innerHTML='<h2>월요반 6회 날짜와 배우는 코드</h2>'+list(M)+'<h2 style="margin-top:44px">토요반 6회 날짜와 배우는 코드</h2>'+list(S);
 })();
 </script>
