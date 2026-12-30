@@ -168,16 +168,16 @@ function draw(r){
  $('gate').hidden=true;$('report').hidden=false;scrollTo(0,0);$('who').focus({preventScroll:true});
 }
 let pin='';
-const ask=b=>fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:pin,...b})}).then(r=>r.json());
+const ask=(b,ms=40000)=>fetch(ENDPOINT,{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(ms):undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:pin,...b})}).then(r=>r.json());
 // 영상은 3MB씩 나눠 받아 이 화면 안에서 재생한다. 공개 주소가 없다.
 async function film(size){
  const PART=3*1048576,n=Math.ceil(size/PART),out=Array(n),btn=$('filmGo'),bar=$('filmBar');let next=0,done=0;
  btn.disabled=true;$('filmText').textContent='영상을 받는 중입니다';bar.hidden=false;bar.value=2;
- const one=async i=>{for(let t=0;;t++){try{const j=await ask({part:i});if(!j.ok)throw new Error(j.error);
+ const one=async i=>{for(let t=0;;t++){try{const j=await ask({part:i},t<2?25000:60000);if(!j.ok)throw new Error(j.error);
    const b=atob(j.data),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u}
-  catch(e){if(t>=2)throw e;await new Promise(r=>setTimeout(r,1200*(t+1)))}}};
+  catch(e){if(t>=4)throw e;await new Promise(r=>setTimeout(r,800*(t+1)))}}};
  const work=async()=>{while(next<n){const i=next++;out[i]=await one(i);bar.value=Math.round(++done/n*100);$('filmText').textContent='영상을 받는 중입니다 '+Math.round(done/n*100)+'%'}};
- try{await Promise.all([work(),work(),work(),work()]);
+ try{await Promise.all(Array.from({length:6},work));
   const v=$('filmV');v.src=URL.createObjectURL(new Blob(out,{type:'video/mp4'}));v.hidden=false;btn.hidden=bar.hidden=true;v.focus();v.play().catch(()=>{})}
  catch(_){btn.disabled=false;bar.hidden=true;$('filmText').textContent='받지 못했습니다. 다시 눌러 주세요'}
 }
