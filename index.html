@@ -103,7 +103,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 
 <style>
 .stripe{display:flex;height:6px}.stripe i{flex:1}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;height:92px}
 .logo img{height:70px;width:auto}
 .nav{display:flex;gap:2px;flex:1;justify-content:center}
@@ -247,7 +247,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 .split p.t{color:var(--sub)}
 .photo{border-radius:var(--rad);overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
-.sheet-s{width:100%;max-width:410px;margin:0 auto}@media(max-width:900px){.sheet-s{max-width:304px}}
+.sheet-s{width:100%;max-width:410px;margin:0 0 0 calc(8px - clamp(28px,5vw,64px)/2)}@media(max-width:900px){.sheet-s{max-width:304px;margin:0 auto}}
 .sheet{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
 .cap{font-size:14px;color:var(--sub);margin-top:10px}
 .blk{margin-top:clamp(56px,8vw,96px)}
@@ -835,7 +835,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
 /* unified background */
 .studio,.faqsec,.make,.concert,.price{background:var(--bg)!important}
 .room{background:var(--paper)!important}
-.top{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+.top{background:var(--bg)!important}
 .contact .head{margin-bottom:0}
 .contact .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .cfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(48px,6vw,72px);padding-top:28px;border-top:1px solid #333}
