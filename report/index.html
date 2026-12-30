@@ -84,16 +84,15 @@ header img{display:block;height:68px;width:auto;margin:auto}
 
 <style>
 .film{background:#151515;color:#fff}
-.film .box{position:relative;height:clamp(320px,64vw,430px);margin-top:18px;background:#000;border-radius:14px;overflow:hidden}
-.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.film a{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border:2px solid var(--gold);border-radius:28px;color:#fff;font-weight:700;text-decoration:none}
-.film small{display:block;margin-top:14px;color:#cfcac0;font-size:14px}
+.film p{color:#cfcac0;margin-top:10px}
+.film a{display:flex;align-items:center;gap:16px;min-height:96px;margin-top:20px;padding:16px 20px;border-radius:18px;background:var(--gold);color:#161616;font-weight:800;font-size:19px;text-decoration:none}
+.film a svg{flex:none;width:56px;height:56px}
+.film small{display:block;margin-top:16px;color:#cfcac0;font-size:14px}
 </style>
 <section class="film" id="film" hidden><div class="in">
 <h2>이번 학기 연주 영상</h2>
-<div class="box" id="filmBox"></div>
-<a id="filmLink" target="_blank" rel="noopener">영상이 안 나오면 여기를 눌러 주세요</a>
-<small>진도표를 받으신 날부터 90일 동안 보실 수 있습니다. 함께 배우는 친구가 나올 수 있으니 다른 곳에 올리지 말아 주세요.</small>
+<a id="filmLink"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#161616"/><path d="M22 17v22l18-11z" fill="#E0B03F"/></svg>연주 영상 보기</a>
+<small>누르면 영상 화면으로 바뀝니다. 다 보신 뒤 뒤로 가기를 누르면 진도표로 돌아옵니다. 90일 동안 보실 수 있고, 함께 배우는 친구가 나올 수 있으니 다른 곳에 올리지 말아 주세요.</small>
 </div></section>
 
 <style>
@@ -155,7 +154,7 @@ function draw(r){
  $('sky').setAttribute('aria-label',skyName+' 그림. 총 '+r.count+'회 중 '+r.done+'회 수업했습니다');
  $('sumText').textContent=r.summary;
  const vid=r.video&&/^[\w-]{10,100}$/.test(r.video.id||'')?r.video.id:'';
- if(vid){const u='https://drive.google.com/file/d/'+vid;$('filmBox').innerHTML='<iframe src="'+u+'/preview" title="연주 영상" allow="autoplay; fullscreen" allowfullscreen></iframe>';$('filmLink').href=u+'/view'}
+ if(vid)$('filmLink').href='https://drive.google.com/file/d/'+vid+'/view';
  $('film').hidden=!vid;
  $('log').innerHTML=past.map(e=>`<li><b>${+e.n}회</b><div><span>${esc(dt(e.status==='보강'&&e.makeup?e.makeup:e.date))}<em style="background:${col[e.status]||'#5A554D'}">${esc(e.status)}</em></span>${e.status!=='보강'&&e.makeup?`<span>보강일 ${esc(dt(e.makeup))}</span>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></li>`).join('');
  $('noLog').hidden=past.length>0;
@@ -165,11 +164,12 @@ function draw(r){
 }
 const stop=m=>{$('msg').textContent=m;$('last4').disabled=$('go').disabled=true};
 if(!/^[a-f0-9]{40}$/.test(code))stop(MSG.link);
+else try{const r=JSON.parse(sessionStorage.getItem('r'+code)||'null');if(r)draw(r)}catch(_){}
 $('f').onsubmit=async e=>{e.preventDefault();const v=$('last4').value.trim();
  if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
  $('go').disabled=true;$('go').textContent='불러오는 중';$('msg').textContent='';
  try{const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:code,p:v})});
-  const j=await res.json();if(j.ok)draw(j.report);else $('msg').textContent=MSG[j.error]||MSG.server}
+  const j=await res.json();if(j.ok){draw(j.report);try{sessionStorage.setItem('r'+code,JSON.stringify(j.report))}catch(_){}}else $('msg').textContent=MSG[j.error]||MSG.server}
  catch(_){$('msg').textContent=MSG.server}
  $('go').disabled=false;$('go').textContent='진도표 보기'};
 }
