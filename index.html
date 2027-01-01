@@ -191,7 +191,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
     </div>
   </div>
 </section>
-<a class="wband sgb" href="/song/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#141312"/><g fill="none" stroke="#3d3833" stroke-width="1.5"><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="18" fill="#7A2635"/><circle cx="50" cy="50" r="3.500" fill="#F7F0E2"/></svg><span class="wb-t">다람별음악감상실</span><span class="wb-s">좋아하는 곡으로 채우는 나만의 시간</span><span class="wb-a" aria-hidden="true">→</span></a>
+<div class="duo"><a class="wband sgb" href="/song/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#141312"/><g fill="none" stroke="#3d3833" stroke-width="1.5"><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="18" fill="#7A2635"/><circle cx="50" cy="50" r="3.500" fill="#F7F0E2"/></svg><span class="wb-t">다람별음악감상실</span><span class="wb-s"><span class="wl">좋아하는 곡으로 배우는 </span>40~70대 기타·피아노 레슨</span><span class="wb-a" aria-hidden="true">→</span></a>
+<a class="wband sgb mmb" href="/mom/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 80c-7 6 7 10 0 19" fill="none" stroke="#7B3A52" stroke-width="4" stroke-linecap="round"/><path d="M50 74l-8 9h16z" fill="#7B3A52"/><ellipse cx="50" cy="39" rx="34" ry="38" fill="#FFE27A" stroke="#7B3A52" stroke-width="4"/><path d="M29 34c2-10 8-16 16-18" fill="none" stroke="#FFFDF4" stroke-width="6" stroke-linecap="round"/></svg><span class="wb-t">태교음악감상실</span><span class="wb-s">다람별쌤이 작사·작곡한<span class="wl">, 엄마가 되는 사람들을 위한</span><span class="ws"> 엄마를 위한</span> 노래</span><span class="wb-a" aria-hidden="true">→</span></a></div>
 
 <style>
 .ticker{background:var(--y);overflow:hidden;border-bottom:1px solid #d9ab1f}
@@ -1116,7 +1117,8 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38
 @media(max-width:350px){.hero .acts .bi{display:none}}
 @media(max-width:350px){.contact .cta .btn.way{font-size:13.5px;padding:0 4px;gap:5px}}
 @media(max-width:860px){.ptable td:nth-child(3)::before{color:var(--yd)!important}}
-.wband.sgb{background:#1F4A38;border-top:0}.sgb svg{display:block;width:24px;height:24px;flex:none}.wband span{white-space:nowrap}@media(max-width:380px){.wband.sgb svg{display:none}}@media(max-width:340px){.wband{font-size:11.5px;gap:5px;padding:4px 6px}}
+.wband.sgb{background:#1F4A38;border-top:0}
+.wband.mmb{background:#E8C8C3;color:#2F2A2B}.wband.mmb *{color:inherit}.duo{display:grid;grid-template-columns:1fr auto auto auto auto 1fr;column-gap:10px;background:#E8C8C3}.duo .wband{grid-column:1/-1}@supports(grid-template-columns:subgrid){.duo .wband{display:grid;grid-template-columns:subgrid;padding-left:0;padding-right:0}.duo svg{grid-column:2}.duo .wb-t{grid-column:3}.duo .wb-s{grid-column:4}.duo .wb-a{grid-column:5}}@media(max-width:420px){.duo{column-gap:7px}}.ws{display:none}@media(max-width:600px){.wl{display:none}.ws{display:inline}}.sgb svg{display:block;width:24px;height:24px;flex:none}.wband span{white-space:nowrap}@media(max-width:380px){.wband.sgb svg{display:none}}@media(max-width:340px){.wband{font-size:11.5px;gap:5px;padding:4px 6px}}
 </style>
 
 <script>
