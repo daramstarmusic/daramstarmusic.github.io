@@ -32,6 +32,7 @@ h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}h1,h2,h3{font-family:var(--se);font-weigh
 footer{background:#FFFDF6;padding:30px 0;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}footer img{width:178px}footer p{color:var(--sub);line-height:1.65}
 @media(max-width:900px){.q ol{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.q li{grid-column:auto}.q .d{display:none}.m{display:inline}.q .e{grid-column:1/-1;padding:40px 20px}.e p{font-size:clamp(20px,5.8vw,28px)}.q .h{grid-column:1/-1;padding:30px 20px 18px}.q .h br{display:none}.s a{min-height:204px;padding:20px 18px}.q b,.q .t b{font-size:clamp(23px,6.5vw,30px)}}
 @media(max-width:700px){.m{display:inline}.hero .btn,.one .btn,.ln{width:100%}.hero{background:url(linen.webp),#E8C8C3;background-color:#E8C8C3;background-image:url(linen.webp)}.hero .w,.one .w,.me .w{grid-template-columns:1fr}.hero .w{padding:0 0 52px;gap:30px}.hero .w>div{padding:0 20px;order:2}.hero img{box-shadow:none;width:100%;max-width:none}.hero .btn{width:100%}.one img{max-width:none}}
+.q li span,.co p{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -46,6 +47,6 @@ footer{background:#FFFDF6;padding:30px 0;font-size:16px}footer .w{display:flex;f
 <section class="co"><div class="w"><div><h2>이 음악과 함께하고 싶다면</h2><p>돌잔치, 태교 브랜드, 전시와 영상 협업을 이야기해요.</p></div><div class="ct"><a class="btn" href="https://pf.kakao.com/_LyAUb/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 협업 문의</a><a class="ml" href="mailto:daramstarmusic@gmail.com">daramstarmusic@gmail.com</a></div></div></section>
 </main>
 <script>fetch("lyrics.txt",{cache:"no-cache"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.replace(/\r/g,"").trim();if(!t)return;var s=document.getElementById("mom"),d=s.querySelector(".lt"),a=t.split(/\n\s*\n/);if(a.length===1){var l=t.split("\n");if(l.length===24){var k=0;d.classList.add("g3");a=[4,5,6,2,3,4].map(function(n){return l.slice(k,k+=n).join("\n")})}}a.forEach(function(x){var p=document.createElement("p");p.textContent=x.trim();d.appendChild(p)});if(a.length>3)d.classList.add("two");s.hidden=false;document.getElementById("go").hash="mom";if(location.hash==="#mom")s.scrollIntoView()}).catch(function(){})</script>
-<footer><div class="w"><a href="/" aria-label="다람별뮤직 홈"><img src="/img/logo-dots.png" width="723" height="220" alt="다람별뮤직" loading="lazy"></a><p>경기도 화성시 만세구 꽃내음1길 21, 더원테라스 7층 701·702호<br>전화 0507-1485-3213</p></div></footer>
+<footer><div class="w"><a href="/" aria-label="다람별뮤직 홈"><img src="/img/logo-dots.png" width="723" height="220" alt="다람별뮤직" loading="lazy"></a><p>경기도 화성시 만세구 꽃내음1길 21, <span style="white-space:nowrap">더원테라스 7층 701·702호</span><br>전화 0507-1485-3213</p></div></footer>
 <div class="st" aria-hidden="true"><i style="--c:#EBA6DC"></i><i style="--c:#D3E68C"></i><i style="--c:#EBD978"></i><i style="--c:#93DFD9"></i><i style="--c:#A9C1EE"></i></div>
 </body></html>
