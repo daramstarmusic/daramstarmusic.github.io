@@ -125,8 +125,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px
 @media (max-width:340px){ .mnav a{font-size:12px;gap:3px} .mnav{padding:2px 8px 9px}}
 </style>
 <div class="stripe" aria-hidden="true"><i style="background:var(--y)"></i><i style="background:var(--g)"></i><i style="background:var(--b)"></i><i style="background:var(--r)"></i><i style="background:var(--k)"></i></div>
-<a class="wband" id="wband" href="/winter/"><span class="wb-t">겨울방학 통기타 특강</span><span class="wb-s">예비 초4부터 · 월 5시 추가 · <span id="wbd">1/3(일) 마감</span></span><span class="wb-a" aria-hidden="true">→</span></a>
-<script>(function(n){if(n>=Date.parse("2027-01-04T00:00:00+09:00"))document.getElementById("wband").remove();else if(n>=Date.parse("2026-12-28T00:00:00+09:00"))document.getElementById("wbd").textContent="1/3(일) 마감"})(Date.now())</script>
+<a class="wband" id="wband" href="/winter/"><span class="wb-t">겨울방학 통기타 특강 추가 모집</span><span class="wb-s">월 오전 10시 새로 개설 · 1/6(수) 마감</span><span class="wb-a" aria-hidden="true">→</span></a>
+<script>(function(n){var b=document.getElementById("wband");if(n>=Date.parse("2027-01-07T00:00:00+09:00"))b.remove();else if(n<Date.parse("2027-01-04T00:00:00+09:00")){b.children[0].textContent="겨울방학 통기타 특강";b.children[1].textContent="예비 초4부터 · 월 5시 추가 · 1/3(일) 마감"}})(Date.now())</script>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="다람별뮤직 처음으로"><img class="logo-d" src="img/logo-dots.png" alt="다람별뮤직" width="230" height="70"><img class="logo-m" src="img/logo-dots.png" alt="다람별뮤직" width="197" height="60" style="display:none"></a>
@@ -818,7 +818,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
       <div><p class="no"><i></i>CONTACT</p><h2 class="en" id="contact-h">Contact</h2></div>
       <div><p class="ko">상담 · 오시는 길</p><p class="lead">당신의 별이 화음이 되는 첫 수업, 지금 상담해 보세요.</p>
         <div class="cta">
-          <a class="btn form" href="#apply" data-apply="trial">온라인 신청서 작성 <span>1회 무료 레슨 상담 · 겨울 특강 · 연습실 · 그 외 문의</span></a>
+          <a class="btn form" href="#apply" data-apply="trial">온라인 신청서 작성 <span>1회 무료 레슨 상담 · <span data-w="1">겨울 특강 · </span>연습실 · 그 외 문의</span></a>
           <a class="btn way" href="https://pf.kakao.com/_LyAUb/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="color:var(--y)"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.5 1.43 4.73 3.67 6.2L5 21l4.1-2.33c.93.22 1.9.33 2.9.33 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡 상담</a>
           <a class="btn way" href="https://talk.naver.com/profile/w4sgrp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="color:#03C75A"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.5 1.43 4.73 3.67 6.2L5 21l4.1-2.33c.93.22 1.9.33 2.9.33 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>네이버 톡톡</a>
           <a class="btn way" href="tel:050714853213" aria-label="전화 0507-1485-3213"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="color:#fff"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0507-1485-3213</a>
@@ -1003,7 +1003,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     <div class="ap-top"><div><p class="ap-ey">APPLY</p><h2 id="apply-h">온라인 신청서</h2></div><button type="button" class="ap-x" data-close aria-label="닫기">×</button></div>
     <fieldset class="ap-kind"><legend>무엇을 신청할까요?</legend>
       <label class="k-trial"><input type="radio" name="kind" value="1회 무료 레슨 상담" data-k="trial" checked><span><i></i>1회 무료<br>레슨 상담</span></label>
-      <label class="k-winter"><input type="radio" name="kind" value="겨울방학 통기타 특강" data-k="winter"><span><i></i>겨울방학<br>통기타 특강</span></label>
+      <label class="k-winter" data-w="1"><input type="radio" name="kind" value="겨울방학 통기타 특강" data-k="winter"><span><i></i>겨울방학<br>통기타 특강</span></label>
       <label class="k-etc"><input type="radio" name="kind" value="연습실 · 그 외 문의" data-k="etc"><span><i></i>연습실 ·<br>그 외 문의</span></label>
     </fieldset>
     <div class="ap-grid">
@@ -1034,13 +1034,17 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     </div>
     <div data-show="winter">
       <fieldset class="chips"><legend>원하는 반 <small>가능한 시간을 모두 체크해 주세요</small></legend>
-        <p class="ap-note"><b>예비 초4 ~ 예비 고1</b> (2026년 기준 초3~중3)<br>1:3 그룹 6회 · 140,000원<br>마감된 클래스도 있고, 클래스당 1~2자리 남아 있는 경우도 있습니다.</p>
-        <label><input type="checkbox" name="winterClass" value="월 11시"><span>월 오전 11시</span></label>
-        <label><input type="checkbox" name="winterClass" value="월 12시"><span>월 오후 12시</span></label>
-        <label><input type="checkbox" name="winterClass" value="월 1시"><span>월 오후 1시</span></label>
-        <label><input type="checkbox" name="winterClass" value="월 5시"><span>월 오후 5시 (추가)</span></label>
-        <label><input type="checkbox" name="winterClass" value="토 10시"><span>토 오전 10시</span></label>
-        <label><input type="checkbox" name="winterClass" value="토 4시"><span>토 오후 4시</span></label>
+        <p class="ap-note"><b>예비 초4 ~ 예비 고1</b> (2026년 기준 초3~중3)<br>1:3 그룹 6회 · 140,000원<br><u data-w="2" style="text-decoration:none">마감된 클래스도 있고, 클래스당 1~2자리 남아 있는 경우도 있습니다.</u><u data-w="3" style="text-decoration:none">추가 모집 마감 <b>1월 6일(수) 밤 11시 59분</b><br>일렉기타는 1:1 레슨으로만 진행합니다.</u></p>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="월 11시"><span>월 오전 11시</span></label>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="월 12시"><span>월 오후 12시</span></label>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="월 1시"><span>월 오후 1시</span></label>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="월 5시"><span>월 오후 5시 (추가)</span></label>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="토 10시"><span>토 오전 10시</span></label>
+        <label data-w="2"><input type="checkbox" name="winterClass" value="토 4시"><span>토 오후 4시</span></label>
+        <label data-w="3"><input type="checkbox" name="winterClass" value="월 10시"><span>월 오전 10시 (추가 개설)</span></label>
+        <label data-w="3"><input type="checkbox" name="winterClass" value="월 1시"><span>월 오후 1시 (1자리)</span></label>
+        <label data-w="3"><input type="checkbox" name="winterClass" value="월 5시"><span>월 오후 5시 (2자리)</span></label>
+        <label data-w="3"><input type="checkbox" name="winterClass" value="토 10시"><span>토 오전 10시 (1자리)</span></label>
       </fieldset>
       <fieldset class="chips"><legend>기타가 있나요?</legend>
         <label><input type="radio" name="hasGuitar" value="있음"><span>있어요</span></label>
@@ -1155,6 +1159,9 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38
   var ENDPOINT="https://script.google.com/macros/s/AKfycbxwCMEqDD0aPnBpI6oBbXfeBcACq_Lo6TtCUbkMtGE39I8CmtXIfCWLp-iAN7Rv-OA6gg/exec";
   var dlg=document.getElementById('apply'); if(!dlg||!dlg.showModal) return;
   var form=document.getElementById('apply-form'), done=dlg.querySelector('.ap-done'), err=form.querySelector('.ap-err'), send=form.querySelector('.ap-send');
+  (function(n){var p=n>=Date.parse('2027-01-07T00:00:00+09:00')?0:n>=Date.parse('2027-01-04T00:00:00+09:00')?3:2;
+    document.querySelectorAll('[data-w]').forEach(function(el){var w=+el.dataset.w;if(w===1?!p:w!==p) el.remove();});
+    if(!p) form.querySelector('.ap-kind').style.gridTemplateColumns='1fr 1fr';})(Date.now());
   function sync(){var k=(form.querySelector('input[name=kind]:checked')||{}).dataset;k=k?k.k:'trial'; form.dataset.kind=k;
     var ta=form.querySelector('textarea[name=message]'); if(!ta.dataset.ph) ta.dataset.ph=ta.placeholder; ta.placeholder=k==='etc'?'연습실 및 그 외 문의 사항을 입력해 주세요.':ta.dataset.ph;
     form.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.dataset.show.split(' ').indexOf(k)<0;});

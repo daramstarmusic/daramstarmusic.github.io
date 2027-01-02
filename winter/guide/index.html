@@ -73,7 +73,7 @@ footer.w{margin-top:58px}footer{text-align:center;padding:0 0 30px;color:var(--s
   var CODE=['A · E','E7','D','A7','코드 연결 · D7','Em · B7'];
   var M={w:'월',n:'월요일',d:['1월 11일','1월 18일','1월 25일','2월 1일','2월 15일','2월 22일'],off:'2월 8일은 설 연휴로 쉽니다.'};
   var S={w:'토',n:'토요일',d:['1월 9일','1월 16일','1월 23일','1월 30일','2월 13일','2월 20일'],off:'2월 6일은 설 연휴로 쉽니다.'};
-  var C={mon11:[M,'오전 11시','오전 11시 ~ 11시 50분'],mon12:[M,'오후 12시','오후 12시 ~ 12시 50분'],mon13:[M,'오후 1시','오후 1시 ~ 1시 50분'],mon17:[M,'오후 5시','오후 5시 ~ 5시 50분'],sat10:[S,'오전 10시','오전 10시 ~ 10시 50분'],sat16:[S,'오후 4시','오후 4시 ~ 4시 50분']};
+  var C={mon10:[M,'오전 10시','오전 10시 ~ 10시 50분'],mon11:[M,'오전 11시','오전 11시 ~ 11시 50분'],mon12:[M,'오후 12시','오후 12시 ~ 12시 50분'],mon13:[M,'오후 1시','오후 1시 ~ 1시 50분'],mon17:[M,'오후 5시','오후 5시 ~ 5시 50분'],sat10:[S,'오전 10시','오전 10시 ~ 10시 50분'],sat16:[S,'오후 4시','오후 4시 ~ 4시 50분']};
   function list(g){return '<ol class="ds">'+g.d.map(function(x,i){return '<li><i>'+(i+1)+'회</i><b>'+x+'('+g.w+')</b><span>'+CODE[i]+'</span><em>'+SONG[i].split(' · ').map(function(t){return '<u>'+t+'</u>'}).join(' · ')+'</em></li>'}).join('')+'</ol><p class="n">'+g.off+' 쉬는 날은 6회에 포함되지 않습니다.<br>커리큘럼은 수업 상황에 따라 일부 변경될 수 있습니다.</p>'}
   var k=(new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=Object.prototype.hasOwnProperty.call(C,k)?C[k]:null,el=document.getElementById('days');
   if(c){document.getElementById('first').hidden=false;document.getElementById('f-d').innerHTML='2027년 '+c[0].d[0]+'('+c[0].w+')<br>'+c[1];document.getElementById('f-t').textContent=c[0].n+'반 · '+c[2];el.innerHTML='<h2>수업 날짜와 배우는 곡 · 코드</h2>'+list(c[0])}
