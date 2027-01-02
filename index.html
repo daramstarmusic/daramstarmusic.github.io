@@ -488,18 +488,20 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--y) 60%,t
     <div class="blk" id="price">
       <h3>수강료</h3>
       <p class="p-time">모든 레슨은 <b>주 1회, 50분</b> 수업입니다.</p>
+      <div class="ptab" role="group" aria-label="악기 고르기" hidden><button type="button" data-p="g" aria-pressed="true">기타</button><button type="button" data-p="p" aria-pressed="false">피아노 코드 반주법</button></div>
       <div class="ptable-wrap">
       <table class="ptable">
         <thead><tr><th scope="col">과정</th><th scope="col">월 4회</th><th scope="col">3개월 12회 <span class="save">3만원 할인</span></th></tr></thead>
         <tbody>
-          <tr><td><b>기타 1:3 그룹</b><small>셋이 함께 배우는 기타</small></td><td>100,000원</td><td><s>300,000원</s>270,000원</td></tr>
-          <tr><td><b>기타 1:2 듀엣</b><small>둘이 함께 배우는 기타</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
-          <tr><td><b>기타 1:1 개인</b><small>혼자 배우는 기타</small></td><td>160,000원</td><td><s>480,000원</s>450,000원</td></tr>
-          <tr><td><b>피아노 코드 반주법 1:1 개인</b><small>혼자 배우는 코드 반주</small></td><td>180,000원</td><td><s>540,000원</s>510,000원</td></tr>
-          <tr><td><b>피아노 코드 반주법 1:2 듀엣 <span class="new">NEW</span></b><small>둘이 함께 배우는 코드 반주</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
+          <tr data-p="g"><td><b>기타 1:3 그룹</b><small>셋이 함께 배우는 기타</small></td><td>100,000원</td><td><s>300,000원</s>270,000원</td></tr>
+          <tr data-p="g"><td><b>기타 1:2 듀엣</b><small>둘이 함께 배우는 기타</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
+          <tr data-p="g"><td><b>기타 1:1 개인</b><small>혼자 배우는 기타</small></td><td>160,000원</td><td><s>480,000원</s>450,000원</td></tr>
+          <tr data-p="p"><td><b>피아노 코드 반주법 1:1 개인</b><small>혼자 배우는 코드 반주</small></td><td>180,000원</td><td><s>540,000원</s>510,000원</td></tr>
+          <tr data-p="p"><td><b>피아노 코드 반주법 1:2 듀엣 <span class="new">NEW</span></b><small>둘이 함께 배우는 코드 반주</small></td><td>120,000원</td><td><s>360,000원</s>330,000원</td></tr>
         </tbody>
       </table>
       </div>
+      <script>(function(){var w=document.querySelector('.ptab'),b=w.querySelectorAll('button'),r=document.querySelectorAll('.ptable tr[data-p]');function go(k){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.p===k)});r.forEach(function(x){x.classList.toggle('off',x.dataset.p!==k)})}b.forEach(function(x){x.addEventListener('click',function(){go(x.dataset.p)})});w.hidden=false;go('g')})();</script>
       <p class="note">3개월 12회 학기로 등록하면 매월 1만원씩, 모든 과정이 총 3만원 할인됩니다. 가족이 함께 수강하거나 2강좌를 수강하면 2만원을 추가로 할인해 드립니다(학기 내 1회). 듀엣·그룹 수강료는 1인 기준입니다.</p>
       <section class="mkp" id="makeup" aria-labelledby="mk-t">
         <h4 id="mk-t">결석 · 보강 안내</h4>
@@ -1121,7 +1123,9 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38
 .wband.sgb{background:#1F4A38;border-top:0}
 .wband.mmb{background:#E8C8C3;color:#2F2A2B}.wband.mmb *{color:inherit}.bands{display:grid;grid-template-columns:1fr auto auto auto auto 1fr;column-gap:10px;background:#E8C8C3}.bands .wband{grid-column:1/-1}@supports(grid-template-columns:subgrid){.bands .wband{display:grid;grid-template-columns:subgrid;padding-left:0;padding-right:0}.bands svg{grid-column:2}.bands .wb-t{grid-column:3}.bands .wb-s{grid-column:4}.bands .wb-a{grid-column:5}}@media(max-width:600px){.bands .wband{display:grid;grid-template-columns:30px 1fr auto;column-gap:12px;row-gap:1px;padding:10px 20px;align-items:center;justify-content:stretch}.bands .wband.sgb svg{display:block;width:30px;height:30px;grid-column:1;grid-row:1/3}.bands .wb-t{grid-column:2;grid-row:1;font-size:15px}.bands .wb-s{grid-column:2;grid-row:2;font-size:13px;letter-spacing:-.03em}.bands .wb-a{grid-column:3;grid-row:1/3;font-size:16px}}@media(max-width:389px){.bands .wband{padding:10px 14px;column-gap:9px}.bands .wb-s{font-size:12.5px;letter-spacing:-.045em}}@media(max-width:340px){.bands .wb-s,.bands .wb-s span{white-space:normal}}.sgb svg{display:block;width:24px;height:24px;flex:none}.wband span{white-space:nowrap}@media(max-width:380px){.wband.sgb svg{display:none}}@media(max-width:340px){.wband{font-size:11.5px;gap:5px;padding:4px 6px}}
 /* 줄바꿈 정리 */
-.lead,p.t,.blk h3,.trial h4,.trial p,.room dd,.steps p,.monthly p,.mk p.t,.perk p,.ptable-wrap+.note,.srev .card blockquote{text-wrap:balance}.pcard blockquote,.card blockquote,.feat .q{text-wrap:pretty}
+.lead,p.t,.blk h3,.trial h4,.trial p,.room dd,.steps p,.monthly p,.mk p.t,.perk p,#price>.note,.srev .card blockquote{text-wrap:balance}.pcard blockquote,.card blockquote,.feat .q{text-wrap:pretty}
+@media(min-width:861px){.ptable{table-layout:fixed}.ptable th:first-child{width:48%}.ptable th:nth-child(2){width:20%}}
+.ptab{display:flex;gap:10px;margin-top:22px}.ptab[hidden]{display:none}.ptab button{min-height:52px;padding:0 28px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer}.ptab button[aria-pressed=true]{background:var(--ink);color:#fff}.ptable tr.off{display:none!important}@media(max-width:600px){.ptab{display:grid;grid-template-columns:1fr 1.5fr}.ptab button{padding:0 8px;font-size:16.5px}}
 </style>
 
 <script>
